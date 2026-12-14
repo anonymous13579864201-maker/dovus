@@ -35,6 +35,9 @@ button{background:#3b82f6;color:#fff}
 #bK{right:130px;bottom:60px;background:#f59e0b55}
 #bB{right:130px;bottom:150px;background:#3b82f655}
 #bJ{right:30px;bottom:24px}
+#bA1{right:230px;bottom:60px;background:#a855f755}
+#bA2{right:230px;bottom:150px;background:#a855f755}
+.tb.on{background:#facc15aa!important;border-color:#fff;box-shadow:0 0 14px #facc15}
 </style></head><body>
 <div id="ui"><div id="box">
 <h2>Dövüş Arena 3D</h2>
@@ -63,27 +66,38 @@ button{background:#3b82f6;color:#fff}
 <div class="tb" id="bK">TEKME</div>
 <div class="tb" id="bB">BLOK</div>
 <div class="tb" id="bJ">ZIPLA</div>
+<div class="tb" id="bA1">A1</div>
+<div class="tb" id="bA2">A2</div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const isTouch='ontouchstart' in window||navigator.maxTouchPoints>0;
-const HINT=isTouch?'Sol: joystick · Sağ: yumruk, tekme, blok, zıpla':'WASD hareket · J yumruk · K tekme · L blok · Boşluk zıpla';
+const HINT=isTouch?'Sol: joystick · Sağ: yumruk, tekme, blok, zıpla · A1+A2 aynı anda: SÜPER YUMRUK':'WASD hareket · J yumruk · K tekme · L blok · Boşluk zıpla · U+I aynı anda: SÜPER YUMRUK';
 const R=12,keys={},clock=new THREE.Clock(),tmp=new THREE.Vector3(),look=new THREE.Vector3(),pool=[];
 let scene,camera,renderer,me,O,peer,conn,single=false,isHost=false,started=false,over=false;
+let sA1=false,sA2=false;
 let jx=0,jy=0,blockHeld=false,bufP=0,bufK=0,jumpReq=false,score=0,opp=0,lastSend=0,lastSt=0,hitstop=0,slow=0,shake=0;
 
 /* ---------- saldırı tablosu ---------- */
 const ATK=[null,
  {dmg:6,kb:4.5,stun:.28,hs:.06,up:0,hf:.12,dur:.3,rec:.12,reach:1.75,lunge:2.6},
- {dmg:10,kb:7.5,stun:.45,hs:.1,up:3,hf:.2,dur:.5,rec:.3,reach:2.2,lunge:3.6}];
+ {dmg:10,kb:7.5,stun:.45,hs:.1,up:3,hf:.2,dur:.5,rec:.3,reach:2.2,lunge:3.6},
+ null,
+ {dmg:20,kb:13,stun:.7,hs:.2,up:5,hf:1.05,dur:1.5,rec:.5,reach:2.8,lunge:0}];
 
 /* ---------- pozlar (eklem açıları) ---------- */
 const G={spx:.12,spy:0,spz:0,hdx:.05,rsx:-.75,rsz:.12,rex:-1.7,lsx:-.95,lsz:-.12,lex:-1.9,rhx:-.4,rhz:.05,rkx:.7,lhx:.3,lhz:-.05,lkx:.25};
 const KEYS=Object.keys(G);
 const PUNCH=[[0,{}],[.25,{spy:.35,rsx:-.35,rex:-2.3,rhx:-.3,lhx:.45}],[.5,{spy:-.55,spx:.2,rsx:-1.55,rsz:0,rex:-.05,rhx:-.7,rkx:.9,lhx:.45,lkx:.2}],[.75,{spy:-.3,rsx:-1.2,rex:-.7}],[1,{}]];
 const KICK=[[0,{}],[.28,{spx:-.05,rhx:-1.5,rkx:1.7,lhx:.25,lkx:.5,rsx:-.4,lsx:-.5,rex:-1.2,lex:-1.2}],[.5,{spx:-.4,spz:.1,rhx:-1.65,rkx:.05,lhx:.3,lkx:.6,rsx:-.2,rsz:.9,lsx:-.2,lsz:-.9,rex:-.3,lex:-.3}],[.75,{spx:-.25,rhx:-1,rkx:.7,lhx:.3,lkx:.5}],[1,{}]];
+const SUPER=[[0,{}],
+ [.17,{spx:-.25,spy:.75,hdx:.1,rsx:1.0,rsz:.35,rex:-.2,lsx:-1.2,lsz:-.2,lex:-1.5,rhx:-.55,rkx:1.0,lhx:.45,lkx:.8}],
+ [.66,{spx:-.35,spy:.95,hdx:.12,rsx:1.25,rsz:.4,rex:-.15,lsx:-1.2,lsz:-.2,lex:-1.5,rhx:-.6,rkx:1.15,lhx:.5,lkx:.9}],
+ [.72,{spx:.45,spy:-.95,hdx:0,rsx:-1.55,rsz:0,rex:-.03,lsx:-.7,lsz:-.3,lex:-1.9,rhx:-.9,rkx:.8,lhx:.55,lkx:.3}],
+ [.9,{spx:.3,spy:-.6,rsx:-1.4,rsz:0,rex:-.2,rhx:-.7,rkx:.8,lhx:.4,lkx:.3}],
+ [1,{}]];
 const BLK={spx:.3,hdx:.25,rsx:-1.25,rsz:.1,rex:-2.2,lsx:-1.3,lsz:-.1,lex:-2.3,rhx:-.4,rkx:.9,lhx:.35,lkx:.6};
 const HURT={spx:-.4,hdx:-.45,rsx:-.2,rsz:.5,rex:-.5,lsx:-.2,lsz:-.5,lex:-.5,rhx:-.2,rkx:.9,lhx:.2,lkx:.7};
 const AIR={rhx:-.7,rkx:1,lhx:-.1,lkx:.7,spx:.1};
@@ -214,7 +228,7 @@ function onData(d){
   if(d.t==='s'){
     O.tp.set(d.x,d.y,d.z);if(!O.seen){O.seen=true;O.g.position.copy(O.tp)}
     if(d.st!==O.st){O.st=d.st;O.t=0}O.hp=d.hp;O.hurt=d.hu?.2:0;O.g.visible=true;
-  }else if(d.t==='hit'&&(d.k===1||d.k===2))hurtF(me,d.k,d.kx,d.kz,1);
+  }else if(d.t==='hit'&&(d.k===1||d.k===2||d.k===4))hurtF(me,d.k,d.kx,d.kz,1);
   else if(d.t==='ko'&&!over){O.hp=0;slow=.9;ko(O)}
 }
 
@@ -227,15 +241,19 @@ function step(F,X,dt,wx,wz,act,blk,jump,alive){
   if(!alive||F.hurt>0){act=0;blk=false;jump=false;wx=wz=0}
   let started=false;
   if(act&&(F.st===0||F.st===3)&&F.cd<=0&&F.bst<=0&&ground){
-    F.st=act;F.t=0;F.done=false;started=true;const lg=ATK[act].lunge;F.vx+=fx*lg;F.vz+=fz*lg;
+    F.st=act;F.t=0;F.done=false;F.sl=false;started=true;const lg=ATK[act].lunge;F.vx+=fx*lg;F.vz+=fz*lg;
   }
-  if(F.st===1||F.st===2){
+  if(F.st===1||F.st===2||F.st===4){
     F.t+=dt;const A=ATK[F.st];
+    if(F.st===4){
+      if(F.t<1&&Math.random()<dt*25)burst(p.x+(Math.random()-.5)*.8,.9+Math.random()*.6,p.z+(Math.random()-.5)*.8,0xffcc33,1,1.5,1.5);
+      if(!F.sl&&F.t>=1){F.sl=true;F.vx+=fx*7;F.vz+=fz*7;shake=Math.max(shake,.15);burst(p.x,1.2,p.z,0xff8a1a,18,6,1)}
+    }
     if(!F.done&&F.t>=A.hf&&F.t<=A.hf+.1&&dist<A.reach&&Math.abs(X.g.position.y-p.y)<1.3&&!over){F.done=true;onHit(F,X,F.st,fx,fz)}
     if(F.t>=A.dur){F.st=0;F.cd=A.rec}
   }
   if(F.st===0||F.st===3)F.st=(blk&&ground)?3:0;
-  const atk=F.st===1||F.st===2,ko=F.hp<=0;
+  const atk=F.st===1||F.st===2||F.st===4,ko=F.hp<=0;
   let spd=F.st===3?1.8:atk?0:4.5;if(F.land>0)spd*=.5;
   const accel=ground?(F.hurt>0||ko?9:atk?14:40):6;
   const ex=wx*spd-F.vx,ez=wz*spd-F.vz,el=Math.hypot(ex,ez);
@@ -276,6 +294,7 @@ function target(F,o){
   if(F.hp<=0)return Object.assign(o,G,KOP);
   if(F.hurt>0)return Object.assign(o,G,HURT);
   if(F.g.position.y>.12)return Object.assign(o,G,AIR);
+  if(F.st===4)return kf(SUPER,F.t/1.5,o);
   if(F.st===1)return kf(PUNCH,F.t/.3,o);
   if(F.st===2)return kf(KICK,F.t/.5,o);
   if(F.st===3)return Object.assign(o,G,BLK);
@@ -293,10 +312,15 @@ function target(F,o){
 }
 function pose(F,dt){
   F.flash=Math.max(0,F.flash-dt);
-  const e=F.flash>0?0xaa2200:0;F.mats.forEach(m=>m.emissive.setHex(e));
+  let e=F.flash>0?0xaa2200:0;
+  if(F.st===4&&F.hp>0&&F.hurt<=0){
+    if(F.t<1){const c=Math.min(1,F.t);e=(Math.round(70+150*c)<<16)|((Math.round(35+70*c)+(Math.floor(F.t*14)%2?25:0))<<8)}
+    else if(F.t<1.35)e=0xdd6600;
+  }
+  F.mats.forEach(m=>m.emissive.setHex(e));
   F.phase+=Math.hypot(F.vx,F.vz)*dt*2.4;
   target(F,F.tj);
-  const rate=(F.st===1||F.st===2)?45:F.hurt>0?40:18,k=1-Math.exp(-rate*dt),j=F.j;
+  const rate=(F.st===1||F.st===2)?45:F.st===4?(F.t<1?16:55):F.hurt>0?40:18,k=1-Math.exp(-rate*dt),j=F.j;
   for(const n of KEYS)j[n]+=(F.tj[n]-j[n])*k;
   F.spine.rotation.set(j.spx,j.spy,j.spz);F.hd.rotation.x=j.hdx;
   F.rs.rotation.set(j.rsx,0,j.rsz);F.re.rotation.x=j.rex;F.ls.rotation.set(j.lsx,0,j.lsz);F.le.rotation.x=j.lex;
@@ -316,7 +340,8 @@ function update(rdt){
   const l=Math.max(1,Math.hypot(mx,mz));mx/=l;mz/=l;
   const alive=!over&&me.hp>0;
   const wx=me.fx*-mz-me.fz*mx,wz=me.fz*-mz+me.fx*mx;
-  const act=bufP>0?1:bufK>0?2:0;
+  const sup=(sA1||keys.KeyU)&&(sA2||keys.KeyI);
+  const act=sup?4:bufP>0?1:bufK>0?2:0;
   if(step(me,O,dt,wx,wz,act,blockHeld||keys.KeyL,jumpReq,alive)){bufP=bufK=0}
   jumpReq=false;
   if(single)botCtl(dt);else{O.fx=-me.fx;O.fz=-me.fz;remoteStep(O,dt,rdt)}
@@ -375,6 +400,8 @@ if(isTouch){
   hold('bK',()=>{bufK=.15});
   hold('bB',()=>{blockHeld=true},()=>{blockHeld=false});
   hold('bJ',()=>{jumpReq=true});
+  hold('bA1',()=>{sA1=true;$('bA1').classList.add('on')},()=>{sA1=false;$('bA1').classList.remove('on')});
+  hold('bA2',()=>{sA2=true;$('bA2').classList.add('on')},()=>{sA2=false;$('bA2').classList.remove('on')});
 }
 $('sp').onclick=()=>{single=true;isHost=true;start()};
 $('mp').onclick=()=>{$('main').style.display='none';$('multi').style.display='block'};
