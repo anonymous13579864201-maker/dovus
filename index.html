@@ -10,6 +10,10 @@ canvas{display:block}
 h2{margin:0 0 12px}
 button,input{width:100%;padding:10px;margin:6px 0;border-radius:8px;border:0;font-size:16px;box-sizing:border-box}
 button{background:#3b82f6;color:#fff}
+#tut{display:none;text-align:left;font-size:14px;line-height:1.45;max-height:68vh;overflow-y:auto}
+#tut h3{margin:12px 0 4px;font-size:15px;color:#7dd3fc}
+#tut ul{margin:0;padding-left:18px}
+#tut b{color:#facc15}
 #info{color:#aaa;font-size:13px;margin-top:8px}
 #code{font-size:20px;font-weight:bold;color:#7dd3fc;user-select:all;-webkit-user-select:all}
 #bars{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));left:0;right:0;display:none;gap:10px;align-items:flex-start;justify-content:center;padding:0 14px;z-index:2;pointer-events:none}
@@ -36,7 +40,7 @@ button{background:#3b82f6;color:#fff}
 #bB{right:130px;bottom:150px;background:#3b82f655}
 #bJ{right:30px;bottom:24px}
 #bA1{right:230px;bottom:60px;background:#a855f755}
-#bA2{right:230px;bottom:150px;background:#a855f755}
+#bA2{right:300px;bottom:60px;background:#a855f755}
 .tb.on{background:#facc15aa!important;border-color:#fff;box-shadow:0 0 14px #facc15}
 </style></head><body>
 <div id="ui"><div id="box">
@@ -44,6 +48,26 @@ button{background:#3b82f6;color:#fff}
 <div id="main">
 <button id="sp">Tek Kişilik (Bota karşı)</button>
 <button id="mp">Çok Oyunculu</button>
+<button id="how" style="background:#8b5cf6">Nasıl Oynanır?</button>
+</div>
+<div id="tut">
+<h3>Kontroller</h3>
+<ul id="tc"></ul>
+<h3>Süper Yumruk</h3>
+<ul>
+<li><b id="tsk"></b> tuşlarına aynı anda bas ve basılı tut.</li>
+<li>Karakter <b>1 saniye</b> güç toplar: geri çekilir, parlar.</li>
+<li>Sonra öne atılıp vurur ve rakibin canının <b>%20</b>'sini alır.</li>
+<li>Güç toplarken vurulursan saldırı <b>iptal</b> olur.</li>
+<li>Rakip blok yaparsa hasar çok azalır.</li>
+</ul>
+<h3>İpuçları</h3>
+<ul>
+<li>Normal yumruk hızlıdır, tekme daha çok vurur.</li>
+<li>Rakip süper yumruğa hazırlanırken yaklaşıp vur ya da uzaklaş.</li>
+<li>Çok oyunculuda: <b>Oda kur</b>, çıkan kodu arkadaşına gönder, o <b>Katıl</b> ile girsin.</li>
+</ul>
+<button id="tback" style="background:#444">Geri</button>
 </div>
 <div id="multi" style="display:none">
 <button id="host">Oda kur</button>
@@ -404,6 +428,12 @@ if(isTouch){
   hold('bA2',()=>{sA2=true;$('bA2').classList.add('on')},()=>{sA2=false;$('bA2').classList.remove('on')});
 }
 $('sp').onclick=()=>{single=true;isHost=true;start()};
+$('tc').innerHTML=isTouch
+  ?'<li>Sol alttaki <b>joystick</b>: hareket</li><li><b>YUMRUK</b> / <b>TEKME</b>: saldırı</li><li><b>BLOK</b>: basılı tut, hasarı azaltır</li><li><b>ZIPLA</b>: zıpla</li><li><b>A1</b> + <b>A2</b>: süper yumruk</li>'
+  :'<li><b>WASD</b>: hareket</li><li><b>J</b>: yumruk, <b>K</b>: tekme</li><li><b>L</b>: blok (basılı tut)</li><li><b>Boşluk</b>: zıpla</li><li><b>U</b> + <b>I</b>: süper yumruk</li>';
+$('tsk').textContent=isTouch?'A1 + A2':'U + I';
+$('how').onclick=()=>{$('main').style.display='none';$('tut').style.display='block'};
+$('tback').onclick=()=>{$('tut').style.display='none';$('main').style.display='block'};
 $('mp').onclick=()=>{$('main').style.display='none';$('multi').style.display='block'};
 $('back').onclick=()=>{
   if(peer){peer.destroy();peer=null}
