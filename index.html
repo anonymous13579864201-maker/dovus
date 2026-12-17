@@ -1056,6 +1056,7 @@ reset=function(){
     sun=scene.children.find(c=>c.isDirectionalLight&&c.castShadow);scene.add(sun.target)}
   if(!castleG)buildCastle();
   if(!gymG)buildGym();MAXHP=200;pow=0;gymT=0;
+  money=0;for(const k in own)delete own[k];try{localStorage.removeItem('zMoney');localStorage.removeItem('zOwn')}catch(e){}drawShop();
   ultC=0;ultT=0;mvT=0;pend=null;supBuf=0;tA1=tA2=tDk=tD1=-9;castleG.position.y=0;castleG.rotation.z=0;castleHP=CAS.max;round=0;rState=0;rWait=3;shownR=0;prevLive=0;clearTimeout(endT);clearTimeout(rMT);comboN=0;comboT=0;
   over=false;showMsg('');A2.g.visible=O2.g.visible=false;O.g.visible=!single;
   [me,O].forEach((F,i)=>{F.hp=MAXHP;F.st=F.t=F.cd=F.hurt=F.vx=F.vy=F.vz=F.ang=F.angv=0;F.g.position.set(i?2:0,0,0);F.tp.copy(F.g.position)});
