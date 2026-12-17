@@ -75,6 +75,13 @@ button{background:#3b82f6;color:#fff}
 #shopbody .item{display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0;padding:4px;width:100%;background:#374131;color:#fff;border:2px solid #ffd166;border-radius:10px;font:14px sans-serif}
 #shopbody .item span{color:#ffd166;font-weight:bold}#shopbody .item small{opacity:.7}#shopbody .item:disabled{opacity:.45}
 .adm{background:#5b21b6;font-size:14px;padding:8px}
+#bD1,#bL2,#bA1,#bA2{display:none!important}
+#ult{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom,0px));width:min(210px,32vw);z-index:5;pointer-events:none}
+.playing #ult{display:block}
+#ult .bar{height:20px}#ultF{background:linear-gradient(#c084fc,#7e22ce);width:0}
+#ultT{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800}
+#ultB{display:none;pointer-events:auto;touch-action:none;margin:0 0 6px;font-weight:900;background:#9333ea;border:2px solid #fff;box-shadow:0 0 16px #c084fc}
+#gymS{display:none!important}
 </style></head><body>
 <div id="shop" role="dialog" aria-label="Market"><div id="shopbox"><div id="shophead">Market<button id="shopx" aria-label="Kapat">✕</button></div><div id="shopbody"></div></div></div>
 <div id="ui"><div id="box">
@@ -91,7 +98,7 @@ button{background:#3b82f6;color:#fff}
 <button data-d="2" style="background:#dc2626">Zor (zombi canı %100 fazla)</button>
 <button id="dback" style="background:#444">Geri</button>
 </div>
-<div id="tut"><h3>Zombi Avı</h3><ul><li>Yumruklarınla başlarsın. 50 m ilerideki zombileri öldür (can 100, hasar 10).</li><li>Zorluk: Kolay (zombi canı %50 az), Orta (normal), Zor (%100 fazla can). Çok oyunculuda ikiniz de aynı zorluğu seçmelisiniz (oy birliği).</li><li>Her zombi 5-25 $ bırakır; yüksek miktar nadirdir.</li><li>Joystick / WASD: hareket. Ekranı sürükle veya Q/E: kamera.</li><li>Yumruk J, tekme K, blok L, zıpla Boşluk. Kroşe, aparkat ve süper hamleler marketten alınır.</li><li>Arkandaki KALEyi koru (1000 can). 20 tur var: 1-5. turlarda tur sayısı kadar zombi gelir. 6-8. turlarda hızlı (koşan) zombiler gelir (%50 hızlı, 75 can, %25 az hasar). 9. turda 2 sıra halinde 10 zombi gelir. 10. turda KASLI ZOMBİ gelir (250 can, 25 hasar, 2 sn'de bir vurur, seni 2 m arkaya fırlatır; yumruk, aparkat ve tekme onu sersemletmez, sadece süper hamleler sersemletir). Zombiler ölmeden tur bitmez. 11. turdan itibaren MIZRAKLI zombiler (%25 yavaş, %50 fazla hasar), 15. turdan itibaren TAŞ FIRLATAN zombiler (100 can, 40 hasar) gelir. 20. turu bitirirsen kazanırsın, kale yıkılırsa kaybedersin.</li><li>Marketten <b>Süper Yumruk</b>: Sol ve Sağ Kroşe tuşlarına 3 saniye içinde ard arda bas (aynı anda basmak da olur). <b>Süper Aparkat</b>: Eğil ve Aparkat tuşlarına 3 saniye içinde ard arda bas. <b>Süper Tekme</b> (100 $): tekmeye hızlıca 2 kere bas, 100 can vurur. <b>Uçan Tekme</b> (75 $): zıpla, havadayken tekmeye bas, 75 can vurur.</li><li>Tuşlara ard arda basarsan KOMBO olur: her isabet hasarı artırır (en fazla x1.6).</li></ul><span id="tc" hidden></span><span id="tsk" hidden></span><button id="tback" style="background:#444">Geri</button>
+<div id="tut"><h3>Zombi Avı</h3><ul><li>Yumruklarınla başlarsın. 50 m ilerideki zombileri öldür (can 100, hasar 10).</li><li>Zorluk: Kolay (zombi canı %50 az), Orta (normal), Zor (%100 fazla can). Çok oyunculuda ikiniz de aynı zorluğu seçmelisiniz (oy birliği).</li><li>Her zombi 5-25 $ bırakır; yüksek miktar nadirdir.</li><li>Joystick / WASD: hareket. Ekranı sürükle veya Q/E: kamera.</li><li>Yumruk J, tekme K, blok L, zıpla Boşluk. Kroşe, aparkat ve süper hamleler marketten alınır.</li><li>Arkandaki KALEyi koru (1000 can). 20 tur var: 1-5. turlarda tur sayısı kadar zombi gelir. 6-8. turlarda hızlı (koşan) zombiler gelir (%50 hızlı, 75 can, %25 az hasar). 9. turda 2 sıra halinde 10 zombi gelir. 10. turda KASLI ZOMBİ gelir (250 can, 25 hasar, 2 sn'de bir vurur, seni 2 m arkaya fırlatır; yumruk, aparkat ve tekme onu sersemletmez, sadece süper hamleler sersemletir). Zombiler ölmeden tur bitmez. 11. turdan itibaren MIZRAKLI zombiler (%25 yavaş, %50 fazla hasar), 15. turdan itibaren TAŞ FIRLATAN zombiler (100 can, 40 hasar) gelir. 20. turu bitirirsen kazanırsın, kale yıkılırsa kaybedersin.</li><li>Marketten aldıktan sonra: <b>Süper Yumruk</b>: yumruğa hızlıca 2 kere bas. <b>Aparkat</b>: zıpla + yumruk. <b>Süper Aparkat</b>: zıpla + yumruk 2 kere. <b>Kroşe</b>: eğil + yumruk. <b>Süper Kroşe</b>: eğil + yumruk 2 kere. <b>Süper Tekme</b> (100 $): tekmeye hızlıca 2 kere bas, 100 can vurur. <b>Uçan Tekme</b> (75 $): zıpla, havadayken tekmeye bas, 75 can vurur.</li><li>Tuşlara ard arda basarsan KOMBO olur: her isabet hasarı artırır (en fazla x1.6).</li></ul><span id="tc" hidden></span><span id="tsk" hidden></span><button id="tback" style="background:#444">Geri</button>
 </div>
 <div id="multi" style="display:none">
 <button id="host">Oda kur</button>
@@ -130,6 +137,7 @@ button{background:#3b82f6;color:#fff}
 <div class="x2"><div class="nm"><span id="n4">BOT 2</span> · <span id="v4">200</span></div><div class="bar"><i class="tr" id="t4"></i><i class="fl" id="h4"></i></div></div></div>
 </div>
 <div id="cas"><div class="nm">🏰 KALE · <span id="cv">1000</span> · TUR <span id="rn">0</span>/20</div><div class="bar"><i id="ch"></i></div></div>
+<div id="ult"><button id="ultB">⚡ ORA ORA</button><div class="bar"><i id="ultF"></i><span id="ultT"></span></div></div>
 <div id="msg"></div><button id="bag" aria-label="Envanter">🎒</button><div id="inv"><b>Envanter</b> · <span id="cash">0</span> $<div id="slots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><button id="ic">Kapat</button></div>
 <button id="gear" aria-label="Ayarlar">⚙️</button>
 <button id="exit">Maçtan Çık</button>
@@ -199,8 +207,8 @@ const ATK=[null,
  {dmg:12.5,kb:5,stun:.5,hs:.13,up:4,hf:.5,dur:1,rec:.24,reach:1.75,lunge:3},
  {dmg:7.5,kb:4.5,stun:.45,hs:.06,up:0,hf:.15,dur:.75,rec:.2,reach:1.9,lunge:2.2},
  {dmg:25,kb:11,stun:.8,hs:.22,up:7,hf:.55,dur:1.1,rec:.5,reach:2.1,lunge:3.2},
- {dmg:2,kb:1.5,stun:.28,hs:.02,up:0,hf:99,dur:1.9,rec:.5,reach:2.4,lunge:2.5},
- {dmg:6,kb:12,stun:.8,hs:.2,up:5,hf:99,dur:1.9,rec:.5,reach:2.4,lunge:0},
+ {dmg:5,kb:1.5,stun:.28,hs:.02,up:0,hf:99,dur:1.9,rec:.5,reach:2.4,lunge:2.5},
+ {dmg:5,kb:12,stun:.8,hs:.2,up:5,hf:99,dur:1.9,rec:.5,reach:2.4,lunge:0},
  {dmg:20,kb:11,stun:.7,hs:.18,up:3,hf:.55,dur:.95,rec:.35,reach:2.2,lunge:0},
  {dmg:20,kb:11,stun:.7,hs:.18,up:3,hf:.55,dur:.95,rec:.35,reach:2.2,lunge:0},
  {dmg:50,kb:14,stun:.8,hs:.25,up:5,hf:.5,dur:1.2,rec:.4,reach:2.7,lunge:2.5},
@@ -408,7 +416,7 @@ function init(){
   me=mk(0x2563eb,0x1e3a8a,0x2b1b10);O=mk(0xdc2626,0x7f1d1d,0xe8d27a);scene.add(me.g,O.g);mkAura(me);mkAura(O);
   A2=mk(0x0ea5e9,0x0c4a6e,0xdddddd);O2=mk(0xea580c,0x7c2d12,0x111111);scene.add(A2.g,O2.g);mkAura(A2);mkAura(O2);A2.g.visible=O2.g.visible=false;
   addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
-  addEventListener('keydown',e=>{if(!e.repeat&&e.code==='KeyV')l2qt=.09;if(!e.repeat&&e.code==='KeyO'){hk=(duckHeld||keys.KeyC)?9:7;bufH=.15;noteKey(7)}if(!e.repeat&&e.code==='KeyC')noteKey(99);if(!e.repeat&&e.code==='KeyU')pressA(5);if(!e.repeat&&e.code==='KeyI')pressA(6);keys[e.code]=1;if(e.code==='KeyJ')bufP=.15;if(e.code==='KeyK')kickPress();if(e.code==='Space')jumpReq=true});
+  addEventListener('keydown',e=>{if(!e.repeat&&e.code==='KeyV')l2qt=.09;if(!e.repeat&&e.code==='KeyO'){hk=(duckHeld||keys.KeyC)?9:7;bufH=.15;noteKey(7)}if(!e.repeat&&e.code==='KeyC')noteKey(99);if(!e.repeat&&e.code==='KeyU')pressA(5);if(!e.repeat&&e.code==='KeyI')pressA(6);keys[e.code]=1;if(e.code==='KeyJ'&&!e.repeat)punchPress();if(e.code==='KeyK')kickPress();if(e.code==='Space')jumpReq=true});
   addEventListener('keyup',e=>{keys[e.code]=0});
 }
 function burst(x,y,z,col,n,sp,up){
@@ -524,7 +532,7 @@ function step(F,X,dt,wx,wz,act,blk,jump,alive,duck){
   let started=false;
   const chain=F===me&&F.done&&(F.st===1||F.st===2||F.st===5||F.st===6||F.st===7)&&F.t>=ATK[F.st].hf+.1;
   const airK=act===15&&!ground&&F.st===0&&F.cd<=0&&F.bst<=0;
-  const grK=act!==15&&(F.st===0||F.st===3||chain||(act===14&&F.st===2))&&F.cd<=0&&F.bst<=0&&ground;
+  const grK=act!==15&&(F.st===0||F.st===3||chain||(act===14&&F.st===2))&&F.cd<=0&&F.bst<=0&&(ground||(F===me&&(act===7||act===9)));
   if(act&&(grK||airK)){
     F.st=act;F.t=0;F.done=false;F.d2=false;F.sl=false;F.hn=0;F.rise=false;if(act===10)oraMsg();if(F===me&&(act===14||act===15)){showMsg(act===14?'SÜPER TEKME!':'UÇAN TEKME!');clearTimeout(dgT);dgT=setTimeout(()=>{if(!over)showMsg('')},700)}if(act===15)F.vy=Math.min(F.vy,-1.5);started=true;
     if((act===12||act===13)&&F.cnt>0){F.rise=true;F.cnt=0;F.vx+=fx*4;F.vz+=fz*4;if(F===me){showMsg('KARŞI KROŞE!');clearTimeout(dgT);dgT=setTimeout(()=>{if(!over)showMsg('')},700)}}const lg=ATK[act].lunge;F.vx+=fx*lg;F.vz+=fz*lg;
@@ -817,7 +825,7 @@ const LIM=95,ZN=20,zs=[],dummy={g:{position:new THREE.Vector3()}};
 let runOn=false,money=0,camYaw=0,face0=[0,1],deadT=0,zSend=0,sun;
 try{money=+localStorage.getItem('zMoney')||0}catch(e){}
 function earn(v){money+=v;try{localStorage.setItem('zMoney',money)}catch(e){}showMsg('+'+v+' $');setTimeout(()=>showMsg(''),900)}
-const ITEMS=[[5,'Sol Kroşe',10,'A1'],[6,'Sağ Kroşe',10,'A2'],[7,'Aparkat',15,'D1'],[4,'Süper Yumruk',40,'A1 + A2 (3 sn içinde ard arda)'],[9,'Süper Aparkat',50,'EĞİL + D1 (3 sn içinde ard arda)'],[10,'Heal',20,'HEAL / H'],[14,'Süper Tekme',100,'TEKME x2 (hızlı)'],[15,'Uçan Tekme',75,'ZIPLA + TEKME']];
+const ITEMS=[[5,'Sol Kroşe',10,'EĞİL + YUMRUK (süper: 2 kere)'],[6,'Sağ Kroşe',10,'EĞİL + YUMRUK (süper: 2 kere)'],[7,'Aparkat',15,'ZIPLA + YUMRUK'],[4,'Süper Yumruk',40,'YUMRUK x2 (hızlı)'],[9,'Süper Aparkat',50,'ZIPLA + YUMRUK x2'],[10,'Heal',20,'HEAL / H'],[14,'Süper Tekme',100,'TEKME x2 (hızlı)'],[15,'Uçan Tekme',75,'ZIPLA + TEKME']];
 const own={};
 try{(JSON.parse(localStorage.getItem('zOwn'))||[]).forEach(k=>own[k]=1)}catch(e){}
 function drawShop(){
@@ -872,7 +880,7 @@ function gymStep(dt){
     me.phase+=dt*11;const a=Math.sin(me.phase);
     me.rh.rotation.x=a*.8;me.lh.rotation.x=-a*.8;me.rk.rotation.x=.5-a*.5;me.lk.rotation.x=.5+a*.5;
     me.rs.rotation.set(-a*.9,0,-.15);me.ls.rotation.set(a*.9,0,.15);me.re.rotation.x=me.le.rotation.x=-1.4;
-    if(gymT>=1){gymT-=1;MAXHP+=10;me.hp+=10;burst(p.x,1.5,p.z,0x22c55e,8,2,2)}
+    if(gymT>=1){gymT-=1;MAXHP+=20;me.hp+=20;burst(p.x,1.5,p.z,0x22c55e,8,2,2)}
   }else{
     const c=(1-Math.cos(gymT/o.rt*Math.PI*2))/2;
     me.spine.rotation.set(0,0,0);me.rs.rotation.set(-.15,0,-.12);me.ls.rotation.set(-.15,0,.12);me.re.rotation.x=me.le.rotation.x=-.1-c*2.2;
@@ -1048,7 +1056,7 @@ reset=function(){
     sun=scene.children.find(c=>c.isDirectionalLight&&c.castShadow);scene.add(sun.target)}
   if(!castleG)buildCastle();
   if(!gymG)buildGym();MAXHP=200;pow=0;gymT=0;
-  supBuf=0;tA1=tA2=tDk=tD1=-9;castleG.position.y=0;castleG.rotation.z=0;castleHP=CAS.max;round=0;rState=0;rWait=3;shownR=0;prevLive=0;clearTimeout(endT);clearTimeout(rMT);comboN=0;comboT=0;
+  ultC=0;ultT=0;mvT=0;pend=null;supBuf=0;tA1=tA2=tDk=tD1=-9;castleG.position.y=0;castleG.rotation.z=0;castleHP=CAS.max;round=0;rState=0;rWait=3;shownR=0;prevLive=0;clearTimeout(endT);clearTimeout(rMT);comboN=0;comboT=0;
   over=false;showMsg('');A2.g.visible=O2.g.visible=false;O.g.visible=!single;
   [me,O].forEach((F,i)=>{F.hp=MAXHP;F.st=F.t=F.cd=F.hurt=F.vx=F.vy=F.vz=F.ang=F.angv=0;F.g.position.set(i?2:0,0,0);F.tp.copy(F.g.position)});
   if(!single&&!isHost){me.g.position.x=2;O.g.position.x=O.tp.x=0}
@@ -1066,11 +1074,43 @@ let comboN=0,comboT=0,comboMT=0;
 onHit=function(att,vic,k,fx,fz){
   const i=zs.indexOf(vic);if(att!==me||i<0||vic.hp<=0)return;
   comboN=comboT>0?comboN+1:1;comboT=1.3;
-  const m=1+.1*Math.min(comboN-1,6),gm=m*(1+pow/100);
+  const m=k===10||k===11?1:1+.1*Math.min(comboN-1,6),gm=m*(1+pow/100)*(ultT>0?2:1);
+  if(ultT<=0)ultC=Math.min(ULT_MAX,ultC+Math.min(vic.hp,ATK[k].dmg*gm*2));
   if(comboN>=2){showMsg(comboN+' HİT KOMBO!'+(m>1?' x'+m.toFixed(1):''));clearTimeout(comboMT);comboMT=setTimeout(()=>{if(!over)showMsg('')},1100)}
   if(single||isHost){vic.byGuest=false;hurtF(vic,k,fx,fz,gm)}else{send({t:'zh',i,k,kx:fx,kz:fz,m:gm});shake=.05}
 };
 let kbRem=0,kbX=0,kbZ=0;
+/* ulti */
+const ULT_MAX=500;let ultC=0,ultT=0;
+function ultPress(){
+  if(!started||over||me.hp<=0||ultC<ULT_MAX||ultT>0)return;
+  ultC=0;ultT=10;pend=null;mvK=10;mvT=1.5;
+}
+function ultStep(dt){
+  if(ultT>0){ultT=Math.max(0,ultT-dt);if(me.hp>0&&!over)me.hp=Math.min(MAXHP,me.hp+20*dt)}
+  $('ultF').style.width=(ultT>0?ultT*10:ultC/ULT_MAX*100)+'%';
+  $('ultT').textContent=ultT>0?'x2 HASAR · '+Math.ceil(ultT)+' sn':'ULTİ '+Math.floor(ultC)+' / '+ULT_MAX;
+  $('ultB').style.display=ultC>=ULT_MAX&&ultT<=0&&me.hp>0&&!over?'block':'none';
+}
+$('ultB').addEventListener('pointerdown',e=>{e.preventDefault();ultPress()});
+addEventListener('keydown',e=>{if(e.code==='KeyF'&&!e.repeat)ultPress()});
+/* yumruk tuşu: tek / çift basış, zıplama ve eğilme ile */
+let tJump=-9,tDuck=-9,pend=null,mvK=0,mvT=0;
+function movesFor(c){
+  const h=[5,6].filter(k=>own[k]),r=h.length?h[Math.random()*h.length|0]:0;
+  if(c==='j'){const a=own[7]?7:1;return[a,own[9]?9:0]}
+  if(c==='d')return[r||1,r?r+7:0];
+  return[1,own[4]?4:0];
+}
+function doMove(k){pend=null;mvK=k;mvT=k===1?.15:.6}
+function punchPress(){
+  if(pend){doMove(pend.two);return}
+  const t=performance.now()/1000,p=me.g.position;
+  const c=(duckHeld||keys.KeyC||t-tDuck<1)?'d':(jumpReq||p.y>.05||t-tJump<.8)?'j':'';
+  const [one,two]=movesFor(c);
+  tDuck=tJump=-9;
+  if(two)pend={one,two,t:.28};else doMove(one);
+}
 function bite(dm=10,kb=0,kx=0,kz=0){
   comboN=0;comboT=0;const bl=me.st===3;
   me.hp=Math.max(0,me.hp-(bl?dm*.2:dm));me.flash=.15;shake=Math.max(shake,kb?.25:.1);
@@ -1223,7 +1263,7 @@ onData=function(d){
   if(d.t==='vote'){if(!started){theirV=d.d|0;checkVote()}return}
   if(d.t==='cfg'){if(!isHost){zdiff=d.zd|0;start()}}
   else if(d.t==='s')applyS(O,d);
-  else if(d.t==='zh'&&isHost&&zs[d.i]&&[1,2,4,5,6,7,9].includes(d.k)){zs[d.i].byGuest=true;hurtF(zs[d.i],d.k,d.kx,d.kz,Math.max(1,+d.m||1))}
+  else if(d.t==='zh'&&isHost&&zs[d.i]&&[1,2,4,5,6,7,9,10,11,12,13].includes(d.k)){zs[d.i].byGuest=true;hurtF(zs[d.i],d.k,d.kx,d.kz,Math.max(1,+d.m||1))}
   else if(d.t==='dmg')bite(d.d!=null?d.d:10,d.k||0,d.x||0,d.z||0);
   else if(d.t==='$')earn(d.v);
   else if(d.t==='rk'&&!isHost)launch(d.a);
@@ -1242,7 +1282,11 @@ update=function(rdt){
   if(Math.hypot(wx,wz)>.1)face0=[wx,wz];
   const live=zs.filter(z=>z.hp>0),n=live.length?nearest(me,live):null,near=n&&n.g.position.distanceTo(p)<4;
   dummy.g.position.set(p.x+face0[0]*20,0,p.z+face0[1]*20);
-  let act=bufP>0?1:bufK>0?2:0,duck=duckHeld||!!keys.KeyC;
+  if(jumpReq&&p.y<.05)tJump=performance.now()/1000;
+  if(duckHeld||keys.KeyC)tDuck=performance.now()/1000;
+  if(pend&&(pend.t-=rdt)<=0)doMove(pend.one);
+  mvT-=rdt;
+  let act=bufK>0?2:0,duck=duckHeld||!!keys.KeyC;
   { // marketten alınan hamleler
     const both=(sA1||keys.KeyU)&&(sA2||keys.KeyI);
     supT=both?supT+rdt:0;
@@ -1254,6 +1298,7 @@ update=function(rdt){
     supBuf-=rdt;if(supBuf>0&&own[supReq])act=supReq;
     kkT-=rdt;
     const air=p.y>.15;
+    if(mvT>0)act=mvK;
     if(own[15]&&bufK>0){if(air)act=15;else if(jumpReq)act=0}
     if(own[14]&&kkT>0&&!air)act=14;
   }
@@ -1261,7 +1306,7 @@ update=function(rdt){
   me.heal=hl;if(hl){me.hp=Math.min(MAXHP,me.hp+5*rdt);mx=mz=act=0;duck=false;jumpReq=false}
   if((gymHeld||keys.KeyG)&&gymSpot(p)){mx=mz=act=0;jumpReq=false;duck=false}
   me.run=runOn||!!(keys.ShiftLeft||keys.ShiftRight);
-  if(step(me,near?n:dummy,dt,hl?0:wx,hl?0:wz,act,!hl&&(blockHeld||keys.KeyL),jumpReq,alive,duck)){bufP=bufK=bufH=0;kkT=0;supBuf=0}
+  if(step(me,near?n:dummy,dt,hl?0:wx,hl?0:wz,act,!hl&&(blockHeld||keys.KeyL),jumpReq,alive,duck)){bufP=bufK=bufH=0;kkT=0;supBuf=0;mvT=0;if((me.st===7||me.st===9)&&p.y>.05)me.vy=-9}
   jumpReq=false;
   if(kbRem>0){const m=Math.min(kbRem,16*rdt);p.x+=kbX*m;p.z+=kbZ*m;kbRem-=m}
   shopStep(p,alive);
@@ -1285,7 +1330,7 @@ update=function(rdt){
     if(z.ty===4)throwerAnim(z);
     if(z.ty===2){bruteAnim(z,dt);ultAnim(z)}else{if(z.rm)z.rm.visible=false;if(z.orb)z.orb.visible=false}
   });
-  rockStep(dt);beamStep(dt);
+  rockStep(dt);beamStep(dt);ultStep(rdt);
   pose(me,dt);gymStep(dt);healFx(me,rdt);if(!single)healFx(O,rdt);fxUpdate(dt);
   const now=performance.now();
   if(conn&&now-lastSend>50){lastSend=now;send({t:'s',x:p.x,y:p.y,z:p.z,hp:me.hp,st:me.st,hu:me.hurt>0?1:0,dk:me.dk?1:0,hl:me.heal?1:0})}
@@ -1338,7 +1383,7 @@ if(isTouch){
     b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);b.classList.add('down');on()});
     const u=()=>{b.classList.remove('down');if(off)off()};b.addEventListener('pointerup',u);b.addEventListener('pointercancel',u);
   };
-  hold('bP',()=>{bufP=.15});
+  hold('bP',punchPress);
   hold('bK',kickPress);
   hold('bB',()=>{blockHeld=true},()=>{blockHeld=false});
   hold('bR',()=>{runOn=!runOn;$('bR').classList.toggle('on',runOn)});
