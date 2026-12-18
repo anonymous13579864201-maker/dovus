@@ -1216,6 +1216,7 @@ function punchPress(){
   if(two)pend={one,two,t:.28};else doMove(one);
 }
 function bite(dm=10,kb=0,kx=0,kz=0){
+  if(window.__admGod)return;
   comboN=0;comboT=0;const bl=me.st===3;
   me.hp=Math.max(0,me.hp-(bl?dm*.2:dm));me.flash=.15;shake=Math.max(shake,kb?.25:.1);
   if(!bl)me.hurt=kb?.35:.15;
@@ -1671,12 +1672,9 @@ onData=function(d){
   if(d.t==='vote'){if(!started){theirV=d.d|0;checkVote()}return}
   if(d.t==='adm'){
     const a=d.a;
-    if(a==='money'){money+=1000;try{localStorage.setItem('zMoney',money)}catch(e){}showMsg('+1000 $');setTimeout(()=>{if(!over)showMsg('')},900);try{drawShop()}catch(e){}}
-    else if(a==='pow'){pow+=100;showMsg('+100 kas gücü');setTimeout(()=>{if(!over)showMsg('')},900)}
-    else if(a==='hp'){me.hp=MAXHP}
+    if(a==='hp'){me.hp=MAXHP;me.ang=me.angv=0;deadT=0}
     else if(a==='castle'){if(!over)castleHP=CAS.max}
-    else if(a==='kill'){zs.forEach(z=>{if(z.hp>0){z.hp=0;z.dead=20}})}
-    else if(a==='god'){window.__admGod=!!d.v}
+    else if(a==='kill'){zs.forEach(z=>{if(z.hp>0){z.hp=0;z.dead=2.5}})}
     else if(a==='gotoRound'){
       let n=Math.max(1,Math.min(NR,Math.round(+d.n)||1));
       clearTimeout(endT);clearTimeout(rMT);over=false;showMsg('');
@@ -1688,6 +1686,7 @@ onData=function(d){
       deadT=0;round=n;rState=1;shownR=-1;prevLive=0;
       waveList(n).forEach((w,i)=>revive(zs[i],w));
       if($('rcR')){$('rcR').value=n;$('rcV').textContent=n}
+      zSend=0;
     }
     else if(a==='freeze'){if(window.__setFrz)window.__setFrz(!!d.v,true)}
     else if(a==='env'&&window.__applyRemoteEnv){window.__applyRemoteEnv(d.env)}
@@ -1701,7 +1700,7 @@ onData=function(d){
   else if(d.t==='rk'&&!isHost)launch(d.a);
   else if(d.t==='ul'&&!isHost)fireUlt(d.a);
   else if(d.t==='end'&&!isHost){if(!over){over=true;clearTimeout(rMT);showMsg(d.w?'KAZANDIN! KALE KURTULDU':'KALE YIKILDI! KAYBETTİN…');clearTimeout(endT);endT=setTimeout(reset,5500)}}
-  else if(d.t==='z'&&!isHost){if(d.c!=null){castleHP=d.c;round=d.r}if(d.env&&window.__applyRemoteEnv)window.__applyRemoteEnv(d.env);d.a.forEach(([x,y,z,hp,fx,fz,ty,th,p2,ut,sm],i)=>{const q=zs[i];q.sm=sm||0;if(th>(q.th||0))q.dug=0;q.th=th;q.ut=ut;if(p2&&!q.p2&&hp>0)phase2(q);if(ty!=null&&q.ty!==ty)setType(q,ty);if(q.hp<=0&&hp>0)q.g.position.set(x,y,z);q.tp.set(x,y,z);if(hp<q.hp)q.flash=.15;if(hp>0)q.g.visible=true;else if(q.hp>0)q.dead=4;q.hp=hp;q.fx=fx;q.fz=fz})}
+  else if(d.t==='z'&&!isHost){if(d.c!=null){castleHP=d.c;round=d.r}if(d.o!=null){over=!!d.o;if(d.m!=null)showMsg(d.m)}if(d.env&&window.__applyRemoteEnv)window.__applyRemoteEnv(d.env);(d.a||[]).forEach(([x,y,z,hp,fx,fz,ty,th,p2,ut,sm,lunge],i)=>{const q=zs[i];if(!q)return;q.sm=sm||0;if(th>(q.th||0))q.dug=0;q.th=th;q.ut=ut;if(lunge!=null)q.lunge=lunge;if(p2&&!q.p2&&hp>0)phase2(q);if(ty!=null&&q.ty!==ty)setType(q,ty);if(q.hp<=0&&hp>0){q.g.position.set(x,y,z);q.ang=q.angv=q.hurt=0}q.tp.set(x,y,z);if(hp<q.hp)q.flash=.15;if(hp>0){q.g.visible=true;q.dead=20}else if(q.hp>0)q.dead=2.5;q.hp=hp;q.fx=fx;q.fz=fz})}
 };
 update=function(rdt){
   let sc=1;if(hitstop>0){hitstop-=rdt;sc=.05}
@@ -1754,9 +1753,9 @@ update=function(rdt){
   if(!alive&&!over){showMsg('ÖLDÜN…');deadT+=rdt;if(deadT>3){deadT=0;me.hp=MAXHP;p.set(0,0,0);me.ang=me.angv=0;showMsg('')}}
   if(!single){remoteStep(O,dt,rdt);pose(O,dt)}
   zs.forEach((z,i)=>{
-    if(single||isHost)zombieAI(z,i,dt);else{z.g.position.lerp(z.tp,Math.min(1,12*rdt));if(z.hp<=0&&(z.dead-=dt)<0)z.g.visible=false}
+    if(single||isHost){zombieAI(z,i,dt)}else{if(z.hp>0){z.g.visible=true;z.g.position.lerp(z.tp,Math.min(1,14*rdt))}else{z.g.position.lerp(z.tp,Math.min(1,10*rdt));if((z.dead-=dt)<=0)z.g.visible=false}}
     if(!z.g.visible)return;
-    if(window.lodZ&&!lodZ(z))return;   // ekran dışı/çok uzak zombi: yalnız yapay zekâ ve ağ eşitlemesi çalışır, çizim animasyonu atlanır
+    if(z.hp>0&&window.lodZ&&!lodZ(z))return;
     const w=.8*Math.max(0,z.hp)/(z.mhp||100);z.bar[0].visible=z.bar[1].visible=z.hp>0;z.bar[1].scale.set(w||.001,.09,1);z.bar[1].center.x=.4/(w||.001);
     pose(z,dt);
     if(z.hp>0){z.lunge=Math.max(0,(z.lunge||0)-dt);z.rs.rotation.x=z.ls.rotation.x=-1.5-z.lunge*2;z.re.rotation.x=z.le.rotation.x=-.2}
@@ -1769,7 +1768,7 @@ update=function(rdt){
   pose(me,dt);gymStep(dt);healFx(me,rdt);if(!single)healFx(O,rdt);fxUpdate(dt);
   const now=performance.now();
   if(conn&&now-lastSend>50){lastSend=now;send({t:'s',x:p.x,y:p.y,z:p.z,hp:me.hp,st:me.st,hu:me.hurt>0?1:0,dk:me.dk?1:0,hl:me.heal?1:0})}
-  if(conn&&isHost&&now-zSend>100){zSend=now;send({t:'z',c:castleHP,r:round,a:zs.map(z=>[z.g.position.x,z.g.position.y,z.g.position.z,z.hp,z.fx,z.fz,z.ty,z.th||0,z.p2?1:0,z.ut||0,z.sm||0]),env:{tod:S.tod,auto:S.auto,dayMin:S.dayMin,wAuto:S.wAuto,rain:S.rainT,wind:S.windT,cloudB:S.cloudB}})}
+  if(conn&&isHost&&now-zSend>60){zSend=now;send({t:'z',c:castleHP,r:round,o:over?1:0,m:$('msg').textContent||'',a:zs.map(z=>[z.g.position.x,z.g.position.y,z.g.position.z,z.hp,z.fx,z.fz,z.ty,z.th||0,z.p2?1:0,z.ut||0,z.sm||0,z.lunge||0]),env:{tod:S.tod,auto:S.auto,dayMin:S.dayMin,wAuto:S.wAuto,rain:S.rainT,wind:S.windT,cloudB:S.cloudB}})}
   tmp.set(p.x-cx*6,p.y*.5+3.2,p.z-cz*6);camera.position.lerp(tmp,Math.min(1,8*rdt));
   if(shake>0){camera.position.x+=(Math.random()-.5)*shake;shake=Math.max(0,shake-rdt*.8)}
   look.set(p.x+cx*2,1.2,p.z+cz*2);camera.lookAt(look);
@@ -1898,12 +1897,12 @@ addEventListener('keydown',e=>{if(e.code==='Digit1')gymMode='b';if(e.code==='Dig
     const a=b.dataset.a;
     if(a==='money'){money+=1000;try{localStorage.setItem('zMoney',money)}catch(e){}showMsg('+1000 $');setTimeout(()=>{if(!over)showMsg('')},900);try{drawShop()}catch(e){}}
     else if(a==='pow'){pow+=100;showMsg('+100 kas gücü');setTimeout(()=>{if(!over)showMsg('')},900)}
-    else if(a==='hp'){me.hp=MAXHP}
+    else if(a==='hp'){me.hp=MAXHP;me.ang=me.angv=0;deadT=0}
     else if(a==='castle'){if(!over)castleHP=CAS.max}
-    else if(a==='kill'){zs.forEach(z=>{if(z.hp>0){z.hp=0;z.dead=20}})}
+    else if(a==='kill'){zs.forEach(z=>{if(z.hp>0){z.hp=0;z.dead=2.5}})}
     else if(a==='god'){god=!god;window.__admGod=god;b.textContent='Ölümsüzlük: '+(god?'AÇIK':'KAPALI')}
     else if(a==='lock'){show('admPanel',false);show('admBtn',true);god=false;window.__admGod=false;$('admGod').textContent='Ölümsüzlük: KAPALI'}
-    if(a!=='lock')send({t:'adm',a,v:a==='god'?god:undefined});
+    if(a!=='lock'&&a!=='money'&&a!=='pow'&&a!=='god')send({t:'adm',a});
   });
   setInterval(()=>{if((god||window.__admGod)&&!over){if(me.hp>0)me.hp=MAXHP;castleHP=CAS.max}},100);
 }
