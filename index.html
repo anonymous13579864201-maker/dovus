@@ -33,6 +33,7 @@ button{background:#3b82f6;color:#fff}
 #msg{position:fixed;left:0;right:0;top:32%;text-align:center;font-size:52px;font-weight:900;text-shadow:0 0 12px #000;z-index:2;pointer-events:none}
 #touch{display:none}
 .t.playing #touch{display:block}
+@media (pointer:coarse),(hover:none){body.playing #touch{display:block}}
 :root{--s:1}
 #joy{position:fixed;left:calc(20px + env(safe-area-inset-left,0px));bottom:calc(22px + env(safe-area-inset-bottom,0px));width:calc(130px*var(--s));height:calc(130px*var(--s));border-radius:50%;background:#fff2;border:2px solid #fff5;box-sizing:border-box;touch-action:none;z-index:4}
 #knob{position:absolute;left:calc(50% - 20px*var(--s));top:calc(50% - 20px*var(--s));width:calc(40px*var(--s));height:calc(40px*var(--s));border-radius:50%;background:#fffa;pointer-events:none}
@@ -214,7 +215,7 @@ body:not(.playing) #gymSel{display:none!important}
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
-const isTouch='ontouchstart' in window||navigator.maxTouchPoints>0;
+const isTouch=('ontouchstart' in window)||(navigator.maxTouchPoints>0)||(window.matchMedia&&window.matchMedia('(pointer:coarse)').matches);
 const HINT='Zombiler başlangıcın 50 m ilerisinde. Kamerayı çevirmek için ekranı sürükle.';
 let MAXHP=200,R=12,keys={},clock=new THREE.Clock(),tmp=new THREE.Vector3(),look=new THREE.Vector3(),pool=[];
 let team=false,pendTeam=false,coop=false,lastSendB=0,A2,O2;
@@ -1670,7 +1671,7 @@ onData=function(d){
   if(d.t==='vote'){if(!started){theirV=d.d|0;checkVote()}return}
   if(d.t==='cfg'){if(!isHost){zdiff=d.zd|0;start()}}
   else if(d.t==='s')applyS(O,d);
-  else if(d.t==='zh'&&isHost&&zs[d.i]&&[1,2,4,5,6,7,9,10,11,12,13].includes(d.k)){zs[d.i].byGuest=true;hurtF(zs[d.i],d.k,d.kx,d.kz,Math.max(1,+d.m||1))}
+  else if(d.t==='zh'&&isHost&&zs[d.i]&&[1,2,4,5,6,7,9,10,11,12,13,14,15].includes(d.k)){zs[d.i].byGuest=true;hurtF(zs[d.i],d.k,d.kx,d.kz,Math.max(1,+d.m||1))}
   else if(d.t==='dmg')bite(d.d!=null?d.d:10,d.k||0,d.x||0,d.z||0);
   else if(d.t==='$')earn(d.v);
   else if(d.t==='rk'&&!isHost)launch(d.a);
@@ -1784,14 +1785,14 @@ if(isTouch){
     K.style.transform='translate('+dx+'px,'+dy+'px)';
     if(m/Rr<.15){jx=jy=0}else{jx=dx/Rr;jy=dy/Rr}
   };
-  J.addEventListener('pointerdown',e=>{jid=e.pointerId;J.setPointerCapture(e.pointerId);jset(e)});
+  J.addEventListener('pointerdown',e=>{e.preventDefault();jid=e.pointerId;try{J.setPointerCapture(e.pointerId)}catch(err){}jset(e)});
   J.addEventListener('pointermove',e=>{if(e.pointerId===jid)jset(e)});
   const jend=e=>{if(e.pointerId===jid){jid=null;jx=jy=0;K.style.transform=''}};
-  J.addEventListener('pointerup',jend);J.addEventListener('pointercancel',jend);
+  J.addEventListener('pointerup',jend);J.addEventListener('pointercancel',jend);J.addEventListener('lostpointercapture',jend);
   const hold=(id,on,off)=>{
     const b=$(id);
-    b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);b.classList.add('down');on()});
-    const u=()=>{b.classList.remove('down');if(off)off()};b.addEventListener('pointerup',u);b.addEventListener('pointercancel',u);
+    b.addEventListener('pointerdown',e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch(err){}b.classList.add('down');on()});
+    const u=()=>{b.classList.remove('down');if(off)off()};b.addEventListener('pointerup',u);b.addEventListener('pointercancel',u);b.addEventListener('lostpointercapture',u);
   };
   hold('bP',punchPress);
   hold('bK',kickPress);
@@ -1849,10 +1850,11 @@ $('bag').onclick=()=>{$('inv').style.display='block'};
 $('ic').onclick=$('exit').onpointerdown=()=>{$('inv').style.display='none'};
 ['bL2','bH'].forEach(i=>$(i).classList.add('lk'));
 drawShop();
-{let dx=null;const c=renderer.domElement;
-c.addEventListener('pointerdown',e=>{dx=e.clientX;c.setPointerCapture(e.pointerId)});
-c.addEventListener('pointermove',e=>{if(dx!==null){camYaw-=(e.clientX-dx)*.008;dx=e.clientX}});
-c.onpointerup=c.onpointercancel=()=>{dx=null};}
+{let dx=null,cid=null;const c=renderer.domElement;
+c.addEventListener('pointerdown',e=>{if(cid!==null)return;cid=e.pointerId;dx=e.clientX;try{c.setPointerCapture(e.pointerId)}catch(err){}});
+c.addEventListener('pointermove',e=>{if(e.pointerId===cid&&dx!==null){camYaw-=(e.clientX-dx)*.008;dx=e.clientX}});
+const cend=e=>{if(e.pointerId===cid){cid=null;dx=null}};
+c.addEventListener('pointerup',cend);c.addEventListener('pointercancel',cend);c.addEventListener('lostpointercapture',cend);}
 $('gsB').onclick=()=>gymMode='b';$('gsS').onclick=()=>gymMode='s';
 addEventListener('keydown',e=>{if(e.code==='Digit1')gymMode='b';if(e.code==='Digit2')gymMode='s'});
 /* ---------- ADMIN PANELİ ---------- */
@@ -2103,7 +2105,7 @@ setInterval(()=>{if($("lbp").style.display==="block")draw()},10000);
 (function(){
 "use strict";
 if(typeof THREE==='undefined'||typeof scene==='undefined'||!scene||typeof renderer==='undefined'||!renderer||typeof camera==='undefined')return;
-const V3=THREE.Vector3,isMob=('ontouchstart' in window)||navigator.maxTouchPoints>0;
+const V3=THREE.Vector3,isMob=('ontouchstart' in window)||(navigator.maxTouchPoints>0)||(window.matchMedia&&window.matchMedia('(pointer:coarse)').matches);
 const safe=(n,f)=>{try{return f()}catch(e){console.warn('atmo:'+n,e)}};
 let reflOn=true;try{reflOn=localStorage.getItem('atmoRefl')!=='0'}catch(e){}
 /* ---------- Grafik detay seviyesi (0 En düşük ... 5 Ultra; otomatikte FPS'e göre kendisi ayarlanır) ---------- */
