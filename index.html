@@ -143,6 +143,43 @@ body:not(.playing) #gymSel{display:none!important}
 #zcgh{position:fixed;display:none;width:64px;height:56px;pointer-events:none;z-index:30;transform:translate(-50%,-135%);filter:drop-shadow(0 4px 6px #000a)}
 #zct{margin-left:4px}
 </style>
+<style>
+/* ===== İNŞAAT MARKETİ ===== */
+#cshop{display:none;position:fixed;inset:0;z-index:20;background:#0009;align-items:center;justify-content:center;touch-action:none}
+.playing #cshop.on{display:flex}
+#cbox{width:min(520px,90vw);height:min(360px,80vh);display:flex;flex-direction:column;background:#232019;border:3px solid #fb923c;border-radius:14px;overflow:hidden;color:#fff}
+#chead{display:flex;justify-content:space-between;align-items:center;padding:8px 8px 8px 16px;background:#c2410c;font:bold 22px sans-serif}
+#cx{width:44px;height:44px;margin:0;padding:0;border-radius:50%;background:#0006;color:#fff;border:0;font-size:22px}
+#cbody{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px;min-height:0;overflow:auto;font:14px sans-serif;align-content:start}
+#cbody .citem{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;text-align:left;margin:0;padding:4px 8px;width:100%;background:#3b3326;color:#fff;border:2px solid #fb923c;border-radius:10px;font:14px sans-serif}
+#cbody .citem .ic{width:52px;height:52px;flex:none;filter:drop-shadow(0 2px 3px #0008)}
+#cbody .citem .tx{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+#cbody .citem span{color:#fdba74;font-weight:bold}
+#cbody .citem small{opacity:.75}
+#cbody .citem:disabled{opacity:.45}
+#cbody .citem:disabled .ic{filter:grayscale(.6) drop-shadow(0 2px 3px #0008)}
+#cbody .cnote{grid-column:1/-1;font-size:12px;opacity:.8;text-align:center;line-height:1.4}
+#bldBtn{display:none;position:fixed;left:calc(110px + env(safe-area-inset-left,0px));top:calc(104px + env(safe-area-inset-top,0px));width:42px;height:42px;margin:0;padding:0;border-radius:50%;background:#000a;border:2px solid #fb923c;font-size:20px;z-index:5}
+.playing #bldBtn{display:block}
+#bldBadge{display:none;position:absolute;right:-6px;top:-6px;min-width:18px;height:18px;line-height:18px;padding:0 4px;box-sizing:border-box;border-radius:9px;background:#dc2626;color:#fff;font:800 11px sans-serif;text-align:center}
+#bldPick{display:none;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:#20261df5;border:2px solid #fb923c;padding:14px;border-radius:12px;z-index:9;text-align:center;width:min(310px,86vw);max-height:84vh;overflow:auto}
+#bldPick .bprow{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:15px}
+#bldPick .bprow span{flex:1;text-align:left}
+#bldPick .bprow button{width:auto;margin:0;padding:8px 12px;background:#f97316;font-size:14px}
+#bldPick .bprow button:disabled{opacity:.4}
+#bldPick .bnote{font-size:12px;opacity:.75;margin:6px 0}
+#bldCtl{display:none;position:fixed;right:calc(12px + env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:6;grid-template-columns:repeat(4,calc(52px*var(--s)));gap:6px;touch-action:none;user-select:none;-webkit-user-select:none}
+.building #bldCtl{display:grid}
+#bldCtl button{height:calc(52px*var(--s));margin:0;padding:0;border-radius:12px;background:#1f2937e6;border:2px solid #fff8;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;touch-action:none;font-size:12px}
+#bldCtl button b{font-size:calc(22px*var(--s));font-weight:700}
+#bldCtl button small{font-size:calc(8px*var(--s));font-weight:800}
+#bldCtl button.down{background:#f97316;transform:scale(.94)}
+#bldCtl #bldOK{background:#15803d;grid-column:span 2}
+#bldCtl #bldNO{background:#991b1b}
+#bldSt{display:none;position:fixed;top:calc(100px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:7;max-width:92vw;pointer-events:none;background:#000c;border:2px solid #fb923c;border-radius:10px;padding:6px 12px;font:700 13px system-ui,sans-serif;text-align:center;text-shadow:0 1px 3px #000}
+.building .tb,.building #gymB,.building #gymS,.building #gymSel,.building #bldBtn{display:none!important}
+.zcc #cshop,.zcc #bldBtn,.zcc #bldPick,.zcc #bldCtl,.zcc #bldSt{display:none!important}
+</style>
 </head><body>
 <div id="shop" role="dialog" aria-label="Market"><div id="shopbox"><div id="shophead">Market<button id="shopx" aria-label="Kapat">✕</button></div><div id="shopbody"></div></div></div>
 <div id="ui"><div id="box">
@@ -163,7 +200,7 @@ body:not(.playing) #gymSel{display:none!important}
 <button data-d="3" style="background:#7e22ce">Insane</button>
 <button id="dback" style="background:#444">Geri</button>
 </div>
-<div id="tut"><h3>Zombi Avı</h3><ul><li>Yumruklarınla başlarsın. 50 m ilerideki zombileri öldür (can 100, hasar 10).</li><li>Zorluk: Easy, Medium, Hard, Insane. Çok oyunculuda ikiniz de aynı zorluğu seçmelisiniz (oy birliği).</li><li>Her zombi 5-25 $ bırakır; yüksek miktar nadirdir. Kaslı zombi her zaman 100 $ bırakır.</li><li>Joystick / WASD: hareket. Ekranı sürükle veya Q/E: kamera.</li><li>Yumruk J, tekme K, blok L, zıpla Boşluk. Kroşe, aparkat ve süper hamleler marketten alınır. Blok yalnızca marketten Tahta Kalkan (50 $, 200 can) alınca çalışır; kalkan kırılınca tekrar almalısın.</li><li>Arkandaki KALEyi koru (1000 can). 50 tur var: 1-5. turlarda tur sayısı kadar zombi gelir. 6-8. turlarda hızlı (koşan) zombiler gelir (%50 hızlı, 75 can, %25 az hasar). 9. turda 2 sıra halinde 10 zombi gelir. 10. turda KASLI ZOMBİ gelir (250 can, 25 hasar, 2 sn'de bir vurur, seni 2 m arkaya fırlatır; yumruk, aparkat ve tekme onu sersemletmez, sadece süper hamleler sersemletir). Zombiler ölmeden tur bitmez. 11. turdan itibaren MIZRAKLI zombiler (%25 yavaş, %50 fazla hasar), 15. turdan itibaren TAŞ FIRLATAN zombiler (100 can, 40 hasar) gelir. 21. turda MUTANT ZOMBİ gelir (kilolu, çok yavaş, 300 can, 40 hasar). 22. turda 10 taş fırlatan, 23. turda 2 mutant, 24. turda 2 mutant ve 4 taş fırlatan zombi gelir. 25-29 ve 31-34. turlarda karışık zombi grupları gelir (kolaydan zora doğru). 30. turda DEV ZOMBİ gelir (1000 can, 4 m boy, 10 km/s; yumruğu tutarsa 100, ayağıyla ezerse 90, tekmesi denk gelirse 150 hasar; sersemlemez, yalnızca süper hamleler sersemletir; ezme ve tekmeden kurtulmak için zıpla). 35. turda BOSS gelir: ZOMBİ DEVİ (6 m boy, 2500 can). Seni yakalayıp fırlatır (150 hasar), tekmesi denk gelirse 125, yumruğu denk gelirse 100 vurur. Yakalamadan ve tekmeden kurtulmak için zıpla ya da uzaklaş. 35. turu bitirirsen kazanırsın, kale yıkılırsa kaybedersin.</li><li>Marketten aldıktan sonra: <b>Süper Yumruk</b>: yumruğa hızlıca 2 kere bas. <b>Aparkat</b>: zıpla + yumruk. <b>Süper Aparkat</b>: zıpla + yumruk 2 kere. <b>Kroşe</b>: eğil + yumruk. <b>Süper Kroşe</b>: eğil + yumruk 2 kere. <b>Süper Tekme</b> (100 $): tekmeye hızlıca 2 kere bas, 100 can vurur. <b>Uçan Tekme</b> (75 $): zıpla, havadayken tekmeye bas, 75 can vurur.</li><li>Tuşlara ard arda basarsan KOMBO olur: her isabet hasarı artırır (en fazla x2).</li></ul><h3>🧟 Zombi Komutanı modu</h3><ul><li>Ana menüde <b>Çok oyunculu mod</b> düğmesine basıp rolünü seç, sonra <b>Çok Oyunculu → Oda kur</b> (ya da arkadaş daveti). Arkadaşın kodla katılınca roller otomatik dağılır.</li><li><b>Savunmacı</b> kaleyi 10 dakika korur: zombileri yumruklar, kazandığı parayla marketten alır. Kale yıkılırsa kaybeder.</li><li><b>Komutan</b> zombi gönderir. Gelir saniyede <b>1 $</b>; <b>10 $</b> verince 2 $/sn, sonra <b>20 $</b> → 3, <b>50 $</b> → 4, <b>100 $</b> → 5 $/sn (soldaki GELİR düğmesi).</li><li>Alttaki kare kartlardan zombiyi <b>basılı tut, yeşil bölgeye sürükle, bırak</b>. Para yetiyorsa orada doğar. Savunmacının 6 m çevresine zombi bırakılamaz.</li><li>Kamera: 1 parmakla sürükle = kaydır, 2 parmakla sıkıştır = yakınlaştır, 📷 = üst / serbest kamera, ▲▼ = yükseklik, ↺↻ = döndür. Bilgisayarda WASD, Q/E, R/F, V.</li><li><b>Komutan Denemesi</b>: savunmacı olmadan tek başına dene.</li></ul><span id="tc" hidden></span><span id="tsk" hidden></span><button id="tback" style="background:#444">Geri</button>
+<div id="tut"><h3>Zombi Avı</h3><ul><li>Yumruklarınla başlarsın. 50 m ilerideki zombileri öldür (can 100, hasar 10).</li><li>Zorluk: Easy, Medium, Hard, Insane. Çok oyunculuda ikiniz de aynı zorluğu seçmelisiniz (oy birliği).</li><li>Her zombi 5-25 $ bırakır; yüksek miktar nadirdir. Kaslı zombi her zaman 100 $ bırakır.</li><li>Joystick / WASD: hareket. Ekranı sürükle veya Q/E: kamera.</li><li>Yumruk J, tekme K, blok L, zıpla Boşluk. Kroşe, aparkat ve süper hamleler marketten alınır. Blok yalnızca marketten Tahta Kalkan (50 $, 200 can) alınca çalışır; kalkan kırılınca tekrar almalısın.</li><li>Arkandaki KALEyi koru (1000 can). 50 tur var: 1-5. turlarda tur sayısı kadar zombi gelir. 6-8. turlarda hızlı (koşan) zombiler gelir (%50 hızlı, 75 can, %25 az hasar). 9. turda 2 sıra halinde 10 zombi gelir. 10. turda KASLI ZOMBİ gelir (250 can, 25 hasar, 2 sn'de bir vurur, seni 2 m arkaya fırlatır; yumruk, aparkat ve tekme onu sersemletmez, sadece süper hamleler sersemletir). Zombiler ölmeden tur bitmez. 11. turdan itibaren MIZRAKLI zombiler (%25 yavaş, %50 fazla hasar), 15. turdan itibaren TAŞ FIRLATAN zombiler (100 can, 40 hasar) gelir. 21. turda MUTANT ZOMBİ gelir (kilolu, çok yavaş, 300 can, 40 hasar). 22. turda 10 taş fırlatan, 23. turda 2 mutant, 24. turda 2 mutant ve 4 taş fırlatan zombi gelir. 25-29 ve 31-34. turlarda karışık zombi grupları gelir (kolaydan zora doğru). 30. turda DEV ZOMBİ gelir (1000 can, 4 m boy, 10 km/s; yumruğu tutarsa 100, ayağıyla ezerse 90, tekmesi denk gelirse 150 hasar; sersemlemez, yalnızca süper hamleler sersemletir; ezme ve tekmeden kurtulmak için zıpla). 35. turda BOSS gelir: ZOMBİ DEVİ (6 m boy, 2500 can). Seni yakalayıp fırlatır (150 hasar), tekmesi denk gelirse 125, yumruğu denk gelirse 100 vurur. Yakalamadan ve tekmeden kurtulmak için zıpla ya da uzaklaş. 35. turu bitirirsen kazanırsın, kale yıkılırsa kaybedersin.</li><li>Marketten aldıktan sonra: <b>Süper Yumruk</b>: yumruğa hızlıca 2 kere bas. <b>Aparkat</b>: zıpla + yumruk. <b>Süper Aparkat</b>: zıpla + yumruk 2 kere. <b>Kroşe</b>: eğil + yumruk. <b>Süper Kroşe</b>: eğil + yumruk 2 kere. <b>Süper Tekme</b> (100 $): tekmeye hızlıca 2 kere bas, 100 can vurur. <b>Uçan Tekme</b> (75 $): zıpla, havadayken tekmeye bas, 75 can vurur.</li><li><b>Süper Ulti</b> (500 $): T tuşu / ⏱ düğmesi. Zamanı 5 saniye durdurur: zombiler, taşlar ve ışınlar donar, ama sen onlara hasar verebilirsin. Özel barı 1000 hasar vurarak dolar, kullanınca sıfırlanır.</li><li>Tuşlara ard arda basarsan KOMBO olur: her isabet hasarı artırır (en fazla x2).</li></ul><h3>🧟 Zombi Komutanı modu</h3><ul><li>Ana menüde <b>Çok oyunculu mod</b> düğmesine basıp rolünü seç, sonra <b>Çok Oyunculu → Oda kur</b> (ya da arkadaş daveti). Arkadaşın kodla katılınca roller otomatik dağılır.</li><li><b>Savunmacı</b> kaleyi 10 dakika korur: zombileri yumruklar, kazandığı parayla marketten alır. Kale yıkılırsa kaybeder.</li><li><b>Komutan</b> zombi gönderir. Gelir saniyede <b>1 $</b>; <b>10 $</b> verince 2 $/sn, sonra <b>20 $</b> → 3, <b>50 $</b> → 4, <b>100 $</b> → 5 $/sn (soldaki GELİR düğmesi).</li><li>Alttaki kare kartlardan zombiyi <b>basılı tut, yeşil bölgeye sürükle, bırak</b>. Para yetiyorsa orada doğar. Savunmacının 6 m çevresine zombi bırakılamaz.</li><li>Kamera: 1 parmakla sürükle = kaydır, 2 parmakla sıkıştır = yakınlaştır, 📷 = üst / serbest kamera, ▲▼ = yükseklik, ↺↻ = döndür. Bilgisayarda WASD, Q/E, R/F, V.</li><li><b>Komutan Denemesi</b>: savunmacı olmadan tek başına dene.</li></ul><span id="tc" hidden></span><span id="tsk" hidden></span><button id="tback" style="background:#444">Geri</button>
 </div>
 <div id="multi" style="display:none">
 <button id="host">Oda kur</button>
@@ -978,7 +1015,7 @@ const LIM=248,ZN=30,zs=[],dummy={g:{position:new THREE.Vector3()}};
 let runOn=false,money=0,camYaw=0,face0=[0,1],deadT=0,zSend=0,sun;
 try{money=+localStorage.getItem('zMoney')||0}catch(e){}
 function earn(v){money+=v;try{localStorage.setItem('zMoney',money)}catch(e){}showMsg('+'+v+' $');setTimeout(()=>showMsg(''),900)}
-const ITEMS=[[5,'Sol Kroşe',10,'EĞİL + YUMRUK (süper: 2 kere)'],[6,'Sağ Kroşe',10,'EĞİL + YUMRUK (süper: 2 kere)'],[7,'Aparkat',15,'ZIPLA + YUMRUK'],[4,'Süper Yumruk',40,'YUMRUK x2 (hızlı)'],[9,'Süper Aparkat',50,'ZIPLA + YUMRUK x2'],[10,'Heal',20,'HEAL / H'],[14,'Süper Tekme',100,'TEKME x2 (hızlı)'],[15,'Uçan Tekme',75,'ZIPLA + TEKME'],[16,'Ulti (ORA ORA)',100,'Hasar vurarak şarj et · F tuşu / ⚡ düğmesi · 10 sn x2 hasar']];
+const ITEMS=[[5,'Sol Kroşe',10,'EĞİL + YUMRUK (süper: 2 kere)'],[6,'Sağ Kroşe',10,'EĞİL + YUMRUK (süper: 2 kere)'],[7,'Aparkat',15,'ZIPLA + YUMRUK'],[4,'Süper Yumruk',40,'YUMRUK x2 (hızlı)'],[9,'Süper Aparkat',50,'ZIPLA + YUMRUK x2'],[10,'Heal',20,'HEAL / H'],[14,'Süper Tekme',100,'TEKME x2 (hızlı)'],[15,'Uçan Tekme',75,'ZIPLA + TEKME'],[16,'Ulti (ORA ORA)',100,'500 hasar vurarak şarj et · F tuşu / ⚡ düğmesi · 10 sn x2 hasar'],[17,'Süper Ulti (ZAMANI DURDUR)',500,'1000 hasar vurarak şarj et (özel bar) · T tuşu / ⏱ düğmesi · 5 sn zombiler donar, sen vurabilirsin']];
 
 const IC=(()=>{
   const bg=c=>'<circle cx="32" cy="32" r="31" fill="'+c+'"/><circle cx="32" cy="32" r="30" fill="none" stroke="#ffffff88" stroke-width="2"/>';
@@ -997,6 +1034,7 @@ const IC=(()=>{
     9:bg('#9333ea')+GLOW+UP+FIST+BOLT,
     10:bg('#16a34a')+'<rect x="10" y="22" width="44" height="32" rx="6" fill="#f8fafc" stroke="#14532d" stroke-width="2.5"/><path d="M24 22v-6a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v6" fill="none" stroke="#14532d" stroke-width="2.5"/><rect x="29" y="28" width="6" height="20" rx="1" fill="#dc2626"/><rect x="22" y="35" width="20" height="6" rx="1" fill="#dc2626"/>',
     16:bg('#7e22ce')+GLOW+FIST+BOLT,
+    17:bg('#4338ca')+GLOW+'<circle cx="32" cy="32" r="20" fill="#eef2ff" stroke="#1e1b4b" stroke-width="3"/><path d="M32 18v15l10 6" fill="none" stroke="#1e1b4b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 8v5M32 51v5M8 32h5M51 32h5" stroke="#fde047" stroke-width="3" stroke-linecap="round"/>',
     14:bg('#ea580c')+GLOW+BOOT+BOLT,
     15:bg('#0891b2')+'<path d="M6 46h9M9 52h9" stroke="#e0f2fe" stroke-width="3" stroke-linecap="round"/>'+BOOT+'<path d="M22 34C14 24 6 22 2 24c4 4 6 6 8 8-4 0-6 2-7 6 5-1 9 0 11 2-2 2-2 4-2 6 4-2 8-4 10-6z" fill="#fff" stroke="#0e7490" stroke-width="2" stroke-linejoin="round"/>'
   };
@@ -1347,6 +1385,7 @@ onHit=function(att,vic,k,fx,fz){
   comboN=comboT>0?comboN+1:1;comboT=1.3;
   const m=k===10||k===11?1:1+.1*Math.min(comboN-1,10),gm=m*(1+pow/ATK[k].dmg)*(ultT>0?2:1)*(zc?1.5:1);
   if(own[16]&&ultT<=0)ultC=Math.min(ULT_MAX,ultC+Math.min(vic.hp,ATK[k].dmg*gm*2));
+  if(own[17]&&tfT<=0)tfC=Math.min(TF_MAX,tfC+Math.min(vic.hp,ATK[k].dmg*gm*2));
   if(comboN>=2){showMsg(comboN+' HİT KOMBO!'+(m>1?' x'+m.toFixed(1):''));clearTimeout(comboMT);comboMT=setTimeout(()=>{if(!over)showMsg('')},1100)}
   if(single||isHost){vic.byGuest=false;hurtF(vic,k,fx,fz,gm)}else{send({t:'zh',i,k,kx:fx,kz:fz,m:gm});shake=.05}
 };
@@ -1367,6 +1406,53 @@ function ultStep(dt){
 }
 $('ultB').addEventListener('pointerdown',e=>{e.preventDefault();ultPress()});
 addEventListener('keydown',e=>{if(e.code==='KeyF'&&!e.repeat)ultPress()});
+
+/* ---- SÜPER ULTİ: 1000 hasar vurunca şarj olur (özel bar). Zamanı 5 sn durdurur: zombiler donar, oyuncular hareket edip hasar verebilir ---- */
+const TF_DUR=5,TF_MAX=1000;let tfT=0,tfC=0;
+const tfEl=(()=>{
+  const fx=document.createElement('div');fx.id='tfx';
+  fx.style.cssText='display:none;position:fixed;inset:0;pointer-events:none;z-index:4;background:radial-gradient(circle,rgba(160,140,255,.04) 35%,rgba(70,30,150,.38) 100%);-webkit-backdrop-filter:grayscale(.9) contrast(1.15);backdrop-filter:grayscale(.9) contrast(1.15)';
+  const n=document.createElement('div');n.style.cssText='position:absolute;left:0;right:0;top:calc(96px + env(safe-area-inset-top,0px));text-align:center;font:900 34px system-ui,sans-serif;color:#e0e7ff;text-shadow:0 0 14px #6366f1,0 0 4px #000';fx.appendChild(n);
+  const w=document.createElement('div');   // özel süper ulti barı (normal ulti barının üstünde)
+  w.style.cssText='display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom,0px));width:min(210px,32vw);z-index:5;pointer-events:none';
+  const b=document.createElement('button');
+  b.textContent='⏱ ZAMANI DURDUR (T)';
+  b.style.cssText='display:none;pointer-events:auto;touch-action:none;margin:0 0 6px;font-weight:900;background:#4338ca;border:2px solid #fff;box-shadow:0 0 16px #818cf8;color:#fff';
+  b.addEventListener('pointerdown',e=>{e.preventDefault();tfPress()});
+  const bar=document.createElement('div');bar.className='bar';bar.style.height='20px';
+  const f=document.createElement('i');f.style.cssText='background:linear-gradient(#818cf8,#3730a3);width:0';
+  const t=document.createElement('span');t.style.cssText='position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800';
+  bar.append(f,t);w.append(b,bar);
+  document.body.append(fx,w);return{fx,n,w,b,f,t};
+})();
+function tfStart(mine){
+  tfT=TF_DUR;if(mine)tfC=0;
+  showMsg('⏱ ZAMAN DURDU!');setTimeout(()=>{if(!over)showMsg('')},1200);shake=Math.max(shake,.25);
+}
+function tfPress(){
+  if(!own[17]||!started||over||me.hp<=0||tfT>0||tfC<TF_MAX||!zs.some(z=>z.hp>0))return;
+  tfStart(true);if(conn)send({t:'zf'});
+}
+function tfStep(rdt){
+  if(tfT>0)tfT=Math.max(0,tfT-rdt);
+  const show=!!own[17]&&started&&!over&&!(zc&&zcCmd)&&me.hp>0;
+  if(!own[17])tfC=0;
+  tfEl.w.style.display=show?'block':'none';
+  if(show){
+    // normal ulti çubuğunun hemen üstüne diz
+    const u=$('ult'),h=(u&&u.style.display!=='none')?u.offsetHeight+6:0,bt='calc('+(8+h)+'px + env(safe-area-inset-bottom,0px))';
+    if(tfEl.w.style.bottom!==bt)tfEl.w.style.bottom=bt;
+    const full=tfC>=TF_MAX&&tfT<=0;
+    tfEl.b.style.display=full?'block':'none';
+    tfEl.f.style.width=(tfT>0?tfT/TF_DUR*100:tfC/TF_MAX*100)+'%';
+    const t=tfT>0?'ZAMAN DURDU · '+Math.ceil(tfT)+' sn':'SÜPER ULTİ '+Math.floor(tfC)+' / '+TF_MAX;
+    if(tfEl.t.textContent!==t)tfEl.t.textContent=t;
+  }
+  const on=tfT>0&&!over;tfEl.fx.style.display=on?'block':'none';
+  if(on)tfEl.n.textContent='⏱ '+tfT.toFixed(1);
+}
+addEventListener('keydown',e=>{if(e.code==='KeyT'&&!e.repeat)tfPress()});
+{const _tr=reset;reset=function(){_tr();tfT=tfC=0}}
 /* yumruk tuşu: tek / çift basış, zıplama ve eğilme ile */
 let tJump=-9,tDuck=-9,pend=null,mvK=0,mvT=0;
 function movesFor(c){
@@ -2177,6 +2263,7 @@ document.querySelectorAll('#vote [data-v]').forEach(b=>b.onclick=()=>{
   checkVote();
 });
 onData=function(d){
+  if(d.t==='zf'){if(started&&!over)tfStart(false);return}
   if(d.t==='vote'){if(!started){theirV=d.d|0;checkVote()}return}
   if(d.t==='sp'){if(isHost&&zc&&!zcCmd){if(!zcHostSpawn(d.ty|0,d.x,d.z))send({t:'rf',ty:d.ty|0})}return}
   if(d.t==='rf'){if(zc&&zcCmd){zcMoney+=ZC_P[d.ty|0]||0;zcToast('Saha dolu: para iade edildi')}return}
@@ -2252,10 +2339,12 @@ update=function(rdt){
   if(!alive&&!over){showMsg('ÖLDÜN…');deadT+=rdt;if(deadT>3){deadT=0;me.hp=MAXHP;p.set(0,0,0);me.ang=me.angv=0;showMsg('')}}
   if(!single&&!zc){remoteStep(O,dt,rdt);poseR(O,dt)}
   zs.forEach((z,i)=>{try{(()=>{
-    try{if(single||isHost){zombieAI(z,i,dt);const q=z.g.position;if(!isFinite(q.x+q.y+q.z+z.vx+z.vz+z.vy)){q.set(0,0,40);z.vx=z.vz=z.vy=0;z.lp=0;z.tp.copy(q)}}else{z.g.position.lerp(z.tp,Math.min(1,12*rdt));zGuestVel(z,rdt);if(z.hp<=0&&(z.dead-=dt)<0)z.g.visible=false}}catch(e){zdbg(e,'zombi '+i+' tür '+z.ty);z.lp=0;z.vx=z.vz=z.vy=0}
+    const fr=tfT>0&&z.hp>0;   // zaman durdu: canlı zombiler donar
+    try{if(single||isHost){if(!fr)zombieAI(z,i,dt);else{z.vx=z.vz=0;if(z.g.position.y<=.001)z.vy=0}const q=z.g.position;if(!isFinite(q.x+q.y+q.z+z.vx+z.vz+z.vy)){q.set(0,0,40);z.vx=z.vz=z.vy=0;z.lp=0;z.tp.copy(q)}}else{z.g.position.lerp(z.tp,Math.min(1,12*rdt));zGuestVel(z,rdt);if(z.hp<=0&&(z.dead-=dt)<0)z.g.visible=false}}catch(e){zdbg(e,'zombi '+i+' tür '+z.ty);z.lp=0;z.vx=z.vz=z.vy=0}
     if(!z.g.visible)return;
     if(window.lodZ&&!lodZ(z))return;   // ekran dışı/çok uzak zombi: yalnız yapay zekâ ve ağ eşitlemesi çalışır, çizim animasyonu atlanır
     let zdt=dt;{const fx=z.g.position.x-p.x,fz=z.g.position.z-p.z;if(fx*fx+fz*fz>1225){z._ad=(z._ad||0)+dt;z._af=(z._af|0)+1;if(z._af&1)return;zdt=z._ad;z._ad=0}else z._ad=0}   // 35 m'den uzak zombi: animasyon 2 karede bir (süre birikir)
+    if(fr)zdt=0;
     const w=.8*Math.max(0,z.hp)/(z.mhp||100);z.bar[0].visible=z.bar[1].visible=z.hp>0;z.bar[1].scale.set(w||.001,.09,1);z.bar[1].center.x=.4/(w||.001);
     pose(z,zdt);
     if(z.hp>0){if(z.ty===1&&z.g.position.y>.15)z.lunge=Math.max(z.lunge||0,.4);z.lunge=Math.max(0,(z.lunge||0)-zdt);z.rs.rotation.x=z.ls.rotation.x=-1.5-z.lunge*2;z.re.rotation.x=z.le.rotation.x=-.2}
@@ -2267,7 +2356,7 @@ update=function(rdt){
     if(z.ty===2){bruteAnim(z,zdt);ultAnim(z)}else{if(z.rm)z.rm.visible=false;if(z.orb)z.orb.visible=false}
     zJumpPass(z,zdt);
   })()}catch(e){zdbg(e,'zombi çizim '+i+' tür '+z.ty)}});
-  rockStep(dt);beamStep(dt);ultStep(rdt);
+  rockStep(tfT>0?0:dt);beamStep(tfT>0?0:dt);ultStep(rdt);tfStep(rdt);
   pose(me,dt);gymStep(dt);healFx(me,rdt);if(!single&&!zc)healFx(O,rdt);fxUpdate(dt);
   const now=performance.now();
   if(conn&&(now-lastSend>50||me.st!==lastSt)){lastSend=now;lastSt=me.st;send(buildS())}
@@ -2760,6 +2849,71 @@ function zcApply(){
   const df=$('zcDf'),pd=()=>{df.textContent='Komutan zorluğu: '+['🟢 Easy','🟠 Medium','🔴 Hard','🟣 Insane'][zcDiff]};
   df.onclick=()=>{zcDiff=(zcDiff+1)%4;try{localStorage.setItem('zcDiff',zcDiff)}catch(e){}pd()};pd();
   $('zcSolo').onclick=()=>{zc=true;zcCmd=true;zcSolo=true;single=true;isHost=true;team=false;coop=false;zdiff=zcDiff;diff=Math.min(2,zcDiff);start()};
+}
+
+/* ---------- KOMUTAN ADMİN PANELİ (ayrı bölüm): para ver + bedava zombi spawn ----------
+   Admin girişi yapılınca açılır. Ayarlardaki Admin Paneli'nden ya da oyun içindeki 🧟 ADMIN düğmesinden erişilir. */
+{
+  const el=(tag,css,txt,fn)=>{const e=document.createElement(tag);if(css)e.style.cssText=css;if(txt!=null)e.textContent=txt;if(fn)e.onclick=fn;return e};
+  const BTN='background:#5b21b6;color:#fff;font-size:13px;padding:7px 4px;margin:2px;border:0;border-radius:6px;min-width:0';
+  let cnt=1,loc='r',infM=false,tm=0;
+  const P=el('div','display:none;position:fixed;right:8px;top:calc(56px + env(safe-area-inset-top,0px));width:236px;max-height:72vh;overflow:auto;background:#1c1f26;border:1px solid #7c3aed;border-radius:10px;padding:8px;z-index:60;color:#fff;font:13px system-ui,sans-serif;text-align:left;touch-action:pan-y');
+  const head=el('div','display:flex;justify-content:space-between;align-items:center');
+  head.append(el('b','color:#a78bfa','🧟 KOMUTAN ADMİN'),el('button','background:#444;color:#fff;border:0;border-radius:6px;padding:3px 9px;font-size:13px','✕',()=>P.style.display='none'));
+  const info=el('div','margin:6px 0;opacity:.85;font-size:12px');
+  const msg=el('div','min-height:16px;color:#facc15;font-size:12px');
+  const say=t=>{msg.textContent=t;clearTimeout(tm);tm=setTimeout(()=>msg.textContent='',1800)};
+  const sec=t=>el('div','margin-top:8px;color:#a78bfa;font-weight:700',t);
+  const row=()=>el('div','display:flex;flex-wrap:wrap');
+  const ok=()=>{if(!(zc&&started)||over){say('Önce komutan modunu başlat');return false}return true};
+  const money=n=>{if(!ok())return;if(!zcCmd){say('Para yalnızca komutanda var');return}zcMoney+=n;say('+'+n+' $ eklendi')};
+  // para
+  const r1=row();[100,1000,10000].forEach(n=>r1.append(el('button',BTN+';flex:1','+'+n+' $',()=>money(n))));
+  const bInf=el('button',BTN+';width:100%','♾ Sınırsız para: KAPALI',()=>{infM=!infM;bInf.textContent='♾ Sınırsız para: '+(infM?'AÇIK':'KAPALI');bInf.style.background=infM?'#b45309':'#5b21b6'});
+  bInf.style.background='#5b21b6';
+  const bLv=el('button',BTN+';width:100%','📈 Geliri maksimuma çıkar (5 $/sn)',()=>{if(!ok())return;if(!zcCmd){say('Gelir yalnızca komutanda var');return}zcLvl=ZC_UP.length;zcUs='';say('Gelir: saniyede '+ZC_RATE[zcLvl]+' $')});
+  // spawn ayarları
+  const bCnt=el('button',BTN+';flex:1','Adet: 1',()=>{cnt=cnt===1?5:cnt===5?10:1;bCnt.textContent='Adet: '+cnt});
+  const LN={r:'🎲 Rastgele',m:'🎯 Ortada',d:'🛡️ Savunmacıya yakın'};
+  const bLoc=el('button',BTN+';flex:2','Yer: '+LN.r,()=>{loc=loc==='r'?'m':loc==='m'?'d':'r';bLoc.textContent='Yer: '+LN[loc]});
+  const r2=row();r2.append(bCnt,bLoc);
+  const pos=()=>{
+    const zz=ZC_Z0+Math.random()*(ZC_Z1-ZC_Z0);
+    if(loc==='m')return[(Math.random()-.5)*8,zz];
+    if(loc==='d'){const D=zcDef()||me.g.position;return[D.x+(Math.random()-.5)*12,D.z+8+Math.random()*6]}
+    return[(Math.random()*2-1)*ZC_X,zz];
+  };
+  const spawn=ty=>{
+    if(!ok())return;
+    if(!isHost&&!zcCmd){say('Yalnızca komutan ya da oda kurucusu');return}
+    let n=0;
+    for(let i=0;i<cnt;i++){
+      let [x,z]=pos();x=zcClamp(x,-ZC_X,ZC_X);z=zcClamp(z,ZC_Z0,ZC_Z1);
+      if(isHost){if(!zcHostSpawn(ty,x,z))break}
+      else{if(!conn)break;send({t:'sp',ty,x:Math.round(x*10)/10,z:Math.round(z*10)/10});burst(x,.3,z,0x7cff6b,20,4,2)}
+      n++;
+    }
+    say(n?n+' × '+(ZC_T.find(t=>t[0]===ty)||[0,'Zombi'])[1]+' (bedava)':'Saha dolu ('+ZN+' zombi)');
+  };
+  const r3=row();ZC_T.forEach(([ty,nm])=>r3.append(el('button',BTN+';width:calc(50% - 4px)','🧟 '+nm,()=>spawn(ty))));
+  const bKill=el('button',BTN+';width:100%;background:#7f1d1d','💀 Sahadaki tüm zombileri sil',()=>{
+    if(!ok())return;if(!isHost){say('Yalnızca oda kurucusu');return}
+    zs.forEach(z=>{if(z.hp>0){z.hp=0;z.dead=20}});say('Zombiler silindi')});
+  P.append(head,info,msg,sec('💰 Para'),r1,bInf,bLv,sec('🧟 Zombi spawn (para harcamaz)'),r2,r3,bKill);
+  document.body.append(P);
+  // oyun içi açma düğmesi (yalnız admin girişi yapılmışsa ve komutan modu oynanırken)
+  const F=el('button','display:none;position:fixed;right:8px;top:calc(12px + env(safe-area-inset-top,0px));z-index:61;background:#7c3aed;color:#fff;border:0;border-radius:8px;padding:7px 10px;font-size:13px','🧟 ADMIN',()=>{P.style.display=P.style.display==='block'?'none':'block'});
+  document.body.append(F);
+  // ayarlardaki admin paneline giriş düğmesi
+  const lock=document.querySelector('#admPanel [data-a=lock]');
+  if(lock)lock.before(el('button','background:#7c3aed;color:#fff;font-size:14px;padding:8px;width:100%;margin:4px 0;border:0;border-radius:8px','🧟 Komutan Admin Paneli (para / zombi spawn)',()=>{P.style.display='block'}));
+  setInterval(()=>{
+    const logged=$('admPanel').style.display==='block',live=!!(zc&&started);
+    F.style.display=(logged&&live)?'block':'none';
+    if(!logged||!live){if(P.style.display==='block'&&!logged)P.style.display='none'}
+    if(infM&&live&&zcCmd&&!over)zcMoney=Math.max(zcMoney,99999);
+    if(P.style.display==='block')info.textContent=(live?(zcCmd?'Rol: Komutan · Para: $'+Math.floor(zcMoney):'Rol: Savunmacı'):'Komutan modu oynanmıyor')+(live?' · Zombi: '+zs.filter(z=>z.hp>0).length+'/'+ZN:'');
+  },300);
 }
 
 </script><button id="fbtn">👥 Arkadaşlar</button>
@@ -4226,4 +4380,441 @@ safe('init',()=>{updateEnv(.016,performance.now()*.001);followSun()});
 })();
 
 </script>
+<!-- ===== İNŞAAT MARKETİ ===== -->
+<div id="cshop" role="dialog" aria-label="İnşaat Marketi"><div id="cbox"><div id="chead">🏗️ İnşaat Marketi<button id="cx" aria-label="Kapat">✕</button></div><div id="cbody"></div></div></div>
+<button id="bldBtn" aria-label="Yapı çantası">🧱<span id="bldBadge"></span></button>
+<div id="bldPick"><b>🧱 Yapı Çantası</b><div id="bldList"></div><button id="bldEdit" style="background:#0d9488">✋ Yakındaki parçamı düzenle</button><div class="bnote" id="bldNote"></div><button id="bldClose" style="background:#444">Kapat</button></div>
+<div id="bldSt"></div>
+<div id="bldCtl">
+  <button id="bldRL"><b>↺</b><small>SOLA DÖN</small></button>
+  <button id="bldFW"><b>▲</b><small>İLERİ</small></button>
+  <button id="bldRR"><b>↻</b><small>SAĞA DÖN</small></button>
+  <button id="bldUP"><b>⤒</b><small>YUKARI</small></button>
+  <button id="bldLF"><b>◀</b><small>SOL</small></button>
+  <button id="bldBW"><b>▼</b><small>GERİ</small></button>
+  <button id="bldRT"><b>▶</b><small>SAĞ</small></button>
+  <button id="bldDN"><b>⤓</b><small>AŞAĞI</small></button>
+  <button id="bldNO"><b>✖</b><small>İPTAL</small></button>
+  <button id="bldBG"><b>🎒</b><small>ÇANTAYA</small></button>
+  <button id="bldOK"><b>✔</b><small>YERLEŞTİR</small></button>
+</div>
+<script>
+(()=>{
+'use strict';
+const g=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const r2=v=>Math.round(v*100)/100;
+const fail=e=>{if(!window._bldE||performance.now()-window._bldE>3000){window._bldE=performance.now();console.error('[inşaat]',e)}};
+
+/* ================= AYARLAR (boyut / can / fiyat buradan değişir) ================= */
+const BI={
+  fence:{name:'Çit',       price:20,hp:100,w:2,d:.5,h:1.6},   // 2 m genişlik, 50 cm uzunluk(derinlik), 1.6 m yükseklik
+  wall: {name:'Odun Duvar',price:40,hp:200,w:2,d:.5,h:2.5}    // 2 m genişlik, 50 cm derinlik, 2.5 m yükseklik
+};
+const TYPES=Object.keys(BI);
+const MK={x:-9,z:-3,hw:3,hd:2.5};      // market binası: merkez ve yarı boyutlar
+const MCZ=MK.z-4.4,CR2=1.6;            // giriş dairesi
+
+/* ================= GEOMETRİ (her parça tek bir mesh) ================= */
+const FACES=[
+  [[1,0,0],[[.5,-.5,.5],[.5,-.5,-.5],[.5,.5,-.5],[.5,.5,.5]]],
+  [[-1,0,0],[[-.5,-.5,-.5],[-.5,-.5,.5],[-.5,.5,.5],[-.5,.5,-.5]]],
+  [[0,1,0],[[-.5,.5,.5],[.5,.5,.5],[.5,.5,-.5],[-.5,.5,-.5]]],
+  [[0,-1,0],[[-.5,-.5,-.5],[.5,-.5,-.5],[.5,-.5,.5],[-.5,-.5,.5]]],
+  [[0,0,1],[[-.5,-.5,.5],[.5,-.5,.5],[.5,.5,.5],[-.5,.5,.5]]],
+  [[0,0,-1],[[.5,-.5,-.5],[-.5,-.5,-.5],[-.5,.5,-.5],[.5,.5,-.5]]]
+];
+function boxesGeo(list){
+  const pos=[],nor=[],col=[],idx=[],c=new THREE.Color();
+  list.forEach((b,bi)=>{
+    const [cx,cy,cz,w,h,d,hex]=b;c.setHex(hex);const sh=.92+((bi*37)%11)/70;
+    FACES.forEach(([n,vs])=>{
+      const o=pos.length/3;
+      vs.forEach(v=>{pos.push(cx+v[0]*w,cy+v[1]*h,cz+v[2]*d);nor.push(n[0],n[1],n[2]);col.push(c.r*sh,c.g*sh,c.b*sh)});
+      idx.push(o,o+1,o+2,o,o+2,o+3);
+    });
+  });
+  const G=new THREE.BufferGeometry();
+  G.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+  G.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));
+  G.setAttribute('color',new THREE.Float32BufferAttribute(col,3));
+  G.setIndex(idx);G.computeBoundingSphere();return G;
+}
+function fenceBoxes(){
+  const L=[];
+  [-1,1].forEach(sx=>[-1,1].forEach(sz=>L.push([sx*.92,.8,sz*.17,.15,1.6,.15,0x6b4423])));          // 4 direk
+  [-1,1].forEach(sz=>[.35,.95].forEach(y=>L.push([0,y,sz*.19,2,.12,.07,0x8a5a30])));                // iç raylar
+  for(let i=0;i<9;i++){const x=-.84+i*.21;[-1,1].forEach(sz=>{                                       // ön-arka çıtalar
+    L.push([x,.75,sz*.22,.13,1.5,.05,i%2?0xb98550:0xa87340]);
+    L.push([x,1.55,sz*.22,.07,.1,.05,0xc99560]);
+  })}
+  return L;
+}
+function wallBoxes(){
+  const L=[],H=2.5,n=10,ph=H/n;
+  for(let i=0;i<n;i++)L.push([i%2?.03:-.03,ph*(i+.5),0,1.96,ph-.015,.5,i%2?0x9a6a3c:0x8a5c32]);      // yatay tahtalar
+  [-.75,0,.75].forEach(x=>[-1,1].forEach(sz=>L.push([x,H/2,sz*.255,.12,H,.03,0x4e3119])));            // dikme çıtalar
+  L.push([0,H+.03,0,2.04,.06,.56,0x5e3d1e]);                                                         // üst başlık
+  return L;
+}
+const GEO={};
+const geo=k=>GEO[k]||(GEO[k]=boxesGeo(k==='fence'?fenceBoxes():wallBoxes()));
+
+/* ================= DURUM ================= */
+const BP=[];                           // yerleştirilmiş parçalar
+const inv={fence:0,wall:0};            // çantadaki parçalar
+let seq=0,ghost=null;
+const BK={fw:0,bw:0,l:0,r:0,up:0,dn:0,rl:0,rr:0},BH={fw:0,bw:0,l:0,r:0,up:0,dn:0,rl:0,rr:0};
+const mineTag=()=>isHost?'h':'g';
+const isMine=b=>b.id[0]===mineTag();
+const find=id=>BP.find(b=>b.id===id);
+const net=o=>{try{send(o)}catch(e){}};
+const cmdMode=()=>zc&&zcCmd;
+
+let stT=0;
+function toast(t,ms){const e=g('bldSt');e.textContent=t;e.style.display='block';clearTimeout(stT);stT=setTimeout(showHint,ms||1700)}
+function hintText(){
+  if(!ghost)return '';const T=BI[ghost.k];
+  return (ghost.edit?'✋ '+T.name+' taşınıyor':'🚧 '+T.name+' · çantada kalan: '+inv[ghost.k])+(ghost.ok?'':' · ⛔ buraya konamaz')
+   +(isTouch?'':' | ←↑↓→ taşı · Z/X döndür · R/F yukarı/aşağı · Enter koy · Esc iptal');
+}
+function showHint(){const e=g('bldSt'),t=hintText();if(t){e.textContent=t;e.style.display='block'}else e.style.display='none'}
+
+/* ================= PARÇALAR ================= */
+function paintPiece(b){
+  const f=clamp(b.hp/b.mhp,0,1);
+  b.m.material.color.setScalar(.55+.45*f);
+  if(f<1){
+    if(!b.bar){
+      b.bar=[0x111111,0xe53935].map((c,i)=>{const s=new THREE.Sprite(new THREE.SpriteMaterial({color:c,depthWrite:false}));s.position.set(0,b.h+.45,0);s.renderOrder=i+1;b.m.add(s);return s});
+      b.bar[0].scale.set(1.24,.16,1);
+    }
+    const w=Math.max(.001,1.2*f);b.bar[1].scale.set(w,.1,1);b.bar[1].center.x=.6/w;
+    b.bar[1].material.color.setHex(f>.5?0x4caf50:f>.25?0xf59e0b:0xe53935);
+  }
+}
+function makePiece(id,k,x,y,z,r,hp){
+  const T=BI[k],m=new THREE.Mesh(geo(k),new THREE.MeshLambertMaterial({vertexColors:true}));
+  m.castShadow=true;m.position.set(x,y,z);m.rotation.y=r;scene.add(m);
+  const b={id,k,x,y,z,r,w:T.w,d:T.d,h:T.h,hp:hp==null?T.hp:clamp(hp,1,T.hp),mhp:T.hp,m,bar:null,fl:0};
+  BP.push(b);paintPiece(b);return b;
+}
+function removePiece(b,fx){
+  const i=BP.indexOf(b);if(i<0)return;BP.splice(i,1);
+  if(fx)burst(b.x,b.y+b.h/2,b.z,0x8b5a2b,16,5,2);
+  scene.remove(b.m);b.m.material.dispose();if(b.bar)b.bar.forEach(s=>s.material.dispose());
+  if(ghost&&ghost.edit===b)endGhost();
+}
+function movePiece(b,x,y,z,r){b.x=x;b.y=y;b.z=z;b.r=r;b.m.position.set(x,y,z);b.m.rotation.y=r}
+function sendPiece(b){net({t:'bldP',id:b.id,k:b.k,x:r2(b.x),y:r2(b.y),z:r2(b.z),r:r2(b.r),hp:Math.round(b.hp)})}
+function tickPieces(dt){
+  for(const b of BP){
+    if(b.fl>0){b.fl-=dt;b.m.material.emissive.setHex(b.fl>0?0x661111:0)}
+  }
+}
+function hurtPiece(b,dm){                       // yalnızca tek oyuncu / ev sahibi çağırır
+  b.hp-=dm;b.fl=.15;
+  if(b.hp<=0){net({t:'bldH',id:b.id,hp:0});removePiece(b,true);return}
+  paintPiece(b);net({t:'bldH',id:b.id,hp:Math.round(b.hp)});
+}
+
+/* ================= AĞ ================= */
+function netIn(d){
+  const id=String(d.id||'').slice(0,12);if(!id)return;
+  if(d.t==='bldP'){
+    if(!BI[d.k]||![d.x,d.y,d.z,d.r].every(Number.isFinite))return;
+    const b=find(id);
+    if(!b)makePiece(id,d.k,d.x,d.y,d.z,d.r,Number.isFinite(d.hp)?d.hp:undefined);
+    else{movePiece(b,d.x,d.y,d.z,d.r);if(Number.isFinite(d.hp)){b.hp=clamp(d.hp,1,b.mhp);paintPiece(b)}}
+  }else if(d.t==='bldD'){const b=find(id);if(b)removePiece(b,false)}
+  else if(d.t==='bldH'){
+    const b=find(id);if(!b||!Number.isFinite(d.hp))return;
+    if(d.hp<=0)removePiece(b,true);else{if(d.hp<b.hp)b.fl=.15;b.hp=d.hp;paintPiece(b)}
+  }
+}
+{const _od=onData;onData=function(d){if(d&&typeof d.t==='string'&&d.t.startsWith('bld')){try{netIn(d)}catch(e){fail(e)}return}return _od.apply(this,arguments)}}
+
+/* ================= ÇARPIŞMA ================= */
+function push(q,rad,hh,b){                      // daire (q) ↔ dönük kutu (b); gerekirse q'yu dışarı iter
+  if(q.y>=b.y+b.h-.12||q.y+hh<=b.y)return false;
+  const c=Math.cos(b.r),s=Math.sin(b.r),dx=q.x-b.x,dz=q.z-b.z;
+  let lx=dx*c-dz*s,lz=dx*s+dz*c;
+  const hx=b.w/2+rad,hz=b.d/2+rad;
+  if(Math.abs(lx)>=hx||Math.abs(lz)>=hz)return false;
+  if(hx-Math.abs(lx)<hz-Math.abs(lz))lx=lx<0?-hx:hx;else lz=lz<0?-hz:hz;
+  q.x=b.x+lx*c+lz*s;q.z=b.z-lx*s+lz*c;return true;
+}
+function segHit(b,x0,z0,x1,z1){                 // doğru parçası ↔ dönük kutu
+  const c=Math.cos(b.r),s=Math.sin(b.r);
+  const ax=(x0-b.x)*c-(z0-b.z)*s,az=(x0-b.x)*s+(z0-b.z)*c,bx=(x1-b.x)*c-(z1-b.z)*s,bz=(x1-b.x)*s+(z1-b.z)*c;
+  let t0=0,t1=1;
+  for(const [a,d,h] of [[ax,bx-ax,b.w/2],[az,bz-az,b.d/2]]){
+    if(Math.abs(d)<1e-9){if(Math.abs(a)>h)return false}
+    else{let u=(-h-a)/d,v=(h-a)/d;if(u>v){const t=u;u=v;v=t}t0=Math.max(t0,u);t1=Math.min(t1,v);if(t0>t1)return false}
+  }
+  return true;
+}
+function moveResolve(q,px,pz,rad,hh){           // (px,pz)'den q'ya hareketi küçük adımlarla çöz; çarptığı parçayı döndür
+  const dx=q.x-px,dz=q.z-pz,dist=Math.hypot(dx,dz);let hit=null;
+  if(dist>8){for(const b of BP)if(push(q,rad,hh,b))hit=b;return hit}
+  const n=Math.max(1,Math.ceil(dist/.25));q.x=px;q.z=pz;
+  for(let i=0;i<n;i++){q.x+=dx/n;q.z+=dz/n;for(const b of BP)if(push(q,rad,hh,b))hit=b}
+  return hit;
+}
+let pbx=null,pbz=null;
+function playerCollide(p){
+  if(!BP.length||pbx==null){pbx=p.x;pbz=p.z;return}
+  const q={x:p.x,y:p.y,z:p.z};moveResolve(q,pbx,pbz,.38,1.75);
+  p.x=q.x;p.z=q.z;pbx=p.x;pbz=p.z;
+}
+{const _ss=shopStep;shopStep=function(p,alive){_ss(p,alive);try{marketStep(p,alive);playerCollide(p)}catch(e){fail(e)}}}
+
+/* ---- zombiler: parçaya çarpar, saldırır; parçanın arkasındaki hedefi ısıramaz/sıçrayamaz ---- */
+const _zAI=zombieAI;
+zombieAI=function(z,i,dt){
+  if(!BP.length||z.hp<=0||over){_zAI(z,i,dt);return}
+  const p=z.g.position,px=p.x,pz=p.z;
+  try{
+    const L=zcTargets(),T=L.length?nearest(z,L):null;
+    if(T){
+      const q=T.g.position,d=Math.hypot(q.x-p.x,q.z-p.z);
+      if(d<(z.rc||1.1)+2.4){
+        for(const b of BP){if(b.y<1.5&&b.y+b.h>.2&&segHit(b,p.x,p.z,q.x,q.z)){z.cd=Math.max(z.cd,.3);z.lcd=Math.max(z.lcd||0,.3);z.jc=Math.max(z.jc||0,.4);break}}
+      }
+    }
+  }catch(e){fail(e)}
+  _zAI(z,i,dt);
+  try{
+    if(z.hp<=0)return;
+    const sc=z.g.scale.x||1,sy=z.g.scale.y||1;
+    const hit=moveResolve(p,px,pz,.32*sc,1.85*sy);
+    if(hit){
+      z.vx*=.5;z.vz*=.5;
+      if(z.hurt<=0&&round>0&&(z.bcd=(z.bcd==null?.3:z.bcd)-dt)<=0){z.bcd=z.cdA||1.3;z.lunge=Math.max(z.lunge||0,.3);hurtPiece(hit,z.dmg||10)}
+    }else z.bcd=.3;
+  }catch(e){fail(e)}
+};
+
+/* ================= İNŞAAT MARKETİ BİNASI ================= */
+function buildMarket(){
+  const X=MK.x,Z=MK.z;
+  const B=(w,h,d,c,x,y,z)=>{const m=add(new THREE.BoxGeometry(w,h,d),c,x,y,z);m.castShadow=true;return m};
+  B(6,3.4,5,0xb7bcc2,X,1.7,Z);B(6.4,.3,5.4,0xc2410c,X,3.55,Z);
+  B(1.6,2.2,.1,0x3a2718,X,1.1,Z-2.54);
+  [-2.05,2.05].forEach(o=>B(1.3,1.1,.1,0x8fd3ff,X+o,1.5,Z-2.54));
+  for(let i=0;i<10;i++)B(.6,.12,.9,i%2?0xfacc15:0x1f2937,X-2.7+i*.6,2.55,Z-2.9);
+  B(3.6,1.3,.2,0x3a2718,X,4.35,Z-2.4);
+  const tex=canvasTex(512,176,c=>{
+    c.fillStyle='#facc15';c.fillRect(0,0,512,176);
+    c.fillStyle='#111';for(let i=-2;i<14;i++){c.beginPath();c.moveTo(i*40,0);c.lineTo(i*40+20,0);c.lineTo(i*40+5,16);c.lineTo(i*40-15,16);c.fill();c.beginPath();c.moveTo(i*40,176);c.lineTo(i*40+20,176);c.lineTo(i*40+5,160);c.lineTo(i*40-15,160);c.fill()}
+    c.textAlign='center';c.textBaseline='middle';c.fillStyle='#111';c.font='bold 70px sans-serif';c.fillText('İNŞAAT',256,66);
+    c.fillStyle='#b91c1c';c.font='bold 62px sans-serif';c.fillText('MARKET',256,128);
+  });
+  const sign=new THREE.Mesh(new THREE.PlaneGeometry(3.4,1.17),new THREE.MeshBasicMaterial({map:tex}));
+  sign.position.set(X,4.35,Z-2.52);sign.rotation.y=Math.PI;scene.add(sign);
+  for(let i=0;i<5;i++)B(2.2,.12,.5,i%2?0xb98550:0xa87340,X+4.6,.1+.13*i,Z-1);        // tahta yığını
+  B(.9,.9,.9,0x92642f,X-4.3,.45,Z-1.2);B(.9,.9,.9,0x7a5226,X-4.3,.45,Z-.2);B(.8,.8,.8,0x92642f,X-4.3,1.3,Z-.7);
+  [[new THREE.CircleGeometry(CR2,40),.35,.04],[new THREE.RingGeometry(CR2-.15,CR2,40),1,.05]].forEach(([G,o,y])=>{
+    const m=add(G,0xfb923c,X,y,MCZ,true);m.rotation.x=-Math.PI/2;m.material.transparent=true;m.material.opacity=o});
+}
+let inCS=false;
+const csOpen=()=>g('cshop').classList.contains('on');
+function marketStep(p,alive){
+  const dx=p.x-MK.x,dz=p.z-MK.z,ox=MK.hw+.35-Math.abs(dx),oz=MK.hd+.35-Math.abs(dz);
+  if(ox>0&&oz>0){if(ox<oz)p.x+=dx<0?-ox:ox;else p.z+=dz<0?-oz:oz}
+  const inside=alive&&Math.hypot(p.x-MK.x,p.z-MCZ)<CR2;
+  if(inside&&!inCS&&!ghost&&!cmdMode())openShop();
+  inCS=inside;
+}
+function openShop(){drawCS();g('cshop').classList.add('on');jx=jy=0;blockHeld=false;g('knob').style.transform=''}
+g('cx').onclick=()=>g('cshop').classList.remove('on');
+
+const ICON={
+  fence:'<svg class="ic" viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="#78350f"/><circle cx="32" cy="32" r="30" fill="none" stroke="#ffffff88" stroke-width="2"/><g fill="#d6a35c" stroke="#451a03" stroke-width="1.5"><path d="M11 24l3-4 3 4v22h-6z"/><path d="M19 24l3-4 3 4v22h-6z"/><path d="M27 24l3-4 3 4v22h-6z"/><path d="M35 24l3-4 3 4v22h-6z"/><path d="M43 24l3-4 3 4v22h-6z"/></g><path d="M9 30h46M9 40h46" stroke="#8b5a2b" stroke-width="4"/></svg>',
+  wall:'<svg class="ic" viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="#78350f"/><circle cx="32" cy="32" r="30" fill="none" stroke="#ffffff88" stroke-width="2"/><rect x="12" y="13" width="40" height="38" rx="2" fill="#a16207" stroke="#451a03" stroke-width="2"/><path d="M12 22h40M12 31h40M12 40h40" stroke="#451a03" stroke-width="2"/><path d="M24 13v9M40 22v9M24 31v9M40 40v11" stroke="#451a03" stroke-width="2"/></svg>'
+};
+function drawCS(){
+  const body=g('cbody');body.innerHTML='';
+  TYPES.forEach(k=>{
+    const T=BI[k],b=document.createElement('button');b.className='citem';b.disabled=money<T.price;
+    b.innerHTML=ICON[k]+'<div class="tx"><b>'+T.name+'</b><span>'+T.price+' $</span><small>'+T.w+' m × '+Math.round(T.d*100)+' cm · '+T.h+' m yüksek · '+T.hp+' can</small><small>Çantanda: '+inv[k]+'</small></div>';
+    b.onclick=()=>buy(k);body.appendChild(b);
+  });
+  const n=document.createElement('div');n.className='cnote';
+  n.textContent='Aldıklarını 🧱 butonu (veya B tuşu) ile yerleştirirsin. Yerleştirirken döndürebilir, ileri-geri-sağa-sola taşıyabilir, yukarı-aşağı kaldırabilirsin. Zombiler parçalara saldırır.';
+  body.appendChild(n);
+}
+function buy(k){
+  const T=BI[k];if(money<T.price)return;
+  money-=T.price;inv[k]++;
+  try{localStorage.setItem('zMoney',money)}catch(e){}
+  drawCS();refreshBadge();
+}
+
+/* ================= ÇANTA / YERLEŞTİRME ================= */
+function totalInv(){return inv.fence+inv.wall}
+function refreshBadge(){const e=g('bldBadge'),n=totalInv();e.textContent=n;e.style.display=n>0?'block':'none';if(g('bldPick').style.display==='block')drawBag()}
+function drawBag(){
+  const L=g('bldList');L.innerHTML='';
+  TYPES.forEach(k=>{
+    const T=BI[k],row=document.createElement('div');row.className='bprow';
+    row.innerHTML='<span>'+T.name+' × <b>'+inv[k]+'</b></span>';
+    const b=document.createElement('button');b.textContent='Yerleştir';b.disabled=inv[k]<=0;b.onclick=()=>startPlace(k);row.appendChild(b);L.appendChild(row);
+  });
+  const mine=BP.filter(isMine).length;
+  g('bldEdit').disabled=mine===0;g('bldEdit').style.opacity=mine?1:.4;
+  g('bldNote').textContent=totalInv()+mine===0?'Çanta boş. İnşaat Marketi\'ne git (sol arkada, turuncu daire) ve çit ya da duvar al.':'Düzenle: yakınındaki kendi parçanı taşı, döndür veya çantaya geri al. (Çantaya alıp tekrar koyarsan canı yenilenir.)';
+}
+function toggleBag(){
+  const e=g('bldPick');
+  if(e.style.display==='block'){e.style.display='none';return}
+  if(cmdMode()||ghost)return;drawBag();e.style.display='block';
+}
+g('bldBtn').onclick=toggleBag;
+g('bldClose').onclick=()=>g('bldPick').style.display='none';
+g('bldEdit').onclick=startEdit;
+
+function ghostMesh(k){
+  const T=BI[k],m=new THREE.Mesh(geo(k),new THREE.MeshLambertMaterial({vertexColors:true,transparent:true,opacity:.62,depthWrite:false}));
+  const ln=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(T.w,T.h,T.d)),new THREE.LineBasicMaterial({color:0x22c55e}));
+  ln.position.y=T.h/2;m.add(ln);m.userData.ln=ln;return m;
+}
+function beginGhost(k,x,y,z,r,edit){
+  g('bldPick').style.display='none';
+  const m=ghostMesh(k);scene.add(m);
+  ghost={k,x,y,z,r,edit:edit||null,m,ok:true};
+  for(const c in BK){BK[c]=0;BH[c]=0}
+  document.body.classList.add('building');
+  applyGhost(true);
+}
+function startPlace(k){
+  if(inv[k]<=0||cmdMode())return;
+  const p=me.g.position,sn=Math.sin(camYaw),cs=Math.cos(camYaw);
+  beginGhost(k,p.x+sn*3.2,0,p.z+cs*3.2,camYaw);
+}
+function startEdit(){
+  if(cmdMode())return;
+  const p=me.g.position,ax=p.x+Math.sin(camYaw)*2.5,az=p.z+Math.cos(camYaw)*2.5;
+  let best=null,bd=1e9;
+  for(const b of BP){if(!isMine(b))continue;const d=Math.hypot(b.x-ax,b.z-az);if(d<bd){bd=d;best=b}}
+  if(!best||bd>10){g('bldPick').style.display='none';toast('Yakında düzenleyebileceğin parçan yok');return}
+  beginGhost(best.k,best.x,best.y,best.z,best.r,best);
+}
+function ghostValid(){
+  const G=ghost,p=me.g.position,T=BI[G.k];
+  if(Math.hypot(G.x-p.x,G.z-p.z)>18.5)return false;
+  if(Math.abs(G.x)>LIM-1||Math.abs(G.z)>LIM-1)return false;
+  const c=Math.cos(G.r),s=Math.sin(G.r);
+  for(const t of [-1,-.5,0,.5,1]){
+    const x=G.x+t*T.w/2*c,z=G.z-t*T.w/2*s;
+    if(Math.abs(x-MK.x)<MK.hw+.2&&Math.abs(z-MK.z)<MK.hd+.2)return false;
+    if(Math.abs(x-SX)<3.2&&Math.abs(z-SZ)<2.7)return false;
+    if(Math.abs(x-CAS.x)<CAS.w/2+.2&&Math.abs(z-CAS.z)<CAS.d/2+.2)return false;
+  }
+  return true;
+}
+function applyGhost(force){
+  const G=ghost;if(!G)return;
+  G.m.position.set(G.x,G.y,G.z);G.m.rotation.y=G.r;
+  const ok=ghostValid();
+  if(ok!==G.ok||force){G.ok=ok;G.m.material.color.setHex(ok?0xaaffaa:0xff8888);G.m.userData.ln.material.color.setHex(ok?0x22c55e:0xef4444);showHint()}
+}
+function endGhost(){
+  if(!ghost)return;
+  scene.remove(ghost.m);ghost.m.material.dispose();ghost.m.userData.ln.geometry.dispose();ghost.m.userData.ln.material.dispose();
+  ghost=null;document.body.classList.remove('building');
+  for(const c in BK){BK[c]=0;BH[c]=0}
+  document.querySelectorAll('#bldCtl .down').forEach(e=>e.classList.remove('down'));
+  showHint();refreshBadge();
+}
+function confirmGhost(){
+  const G=ghost;if(!G)return;
+  applyGhost();if(!G.ok){toast('Buraya konamaz');return}
+  const T=BI[G.k];
+  if(G.edit){
+    if(BP.includes(G.edit)){movePiece(G.edit,G.x,G.y,G.z,G.r);sendPiece(G.edit);toast('Taşındı ✔')}
+    endGhost();return;
+  }
+  if(inv[G.k]<=0){endGhost();return}
+  inv[G.k]--;
+  const b=makePiece(mineTag()+(++seq),G.k,G.x,G.y,G.z,G.r);sendPiece(b);
+  if(inv[G.k]>0){                                   // sıradaki parça: yan yana dizmek için bir parça genişliği ilerlet
+    G.x+=Math.cos(G.r)*T.w;G.z-=Math.sin(G.r)*T.w;applyGhost(true);refreshBadge();toast('Yerleştirildi · kalan '+inv[G.k]);
+  }else{endGhost();toast('Yerleştirildi ✔')}
+}
+function bagGhost(){
+  const G=ghost;if(!G)return;
+  if(G.edit&&BP.includes(G.edit)){const b=G.edit;inv[b.k]++;net({t:'bldD',id:b.id});removePiece(b,false);endGhost();toast('Çantaya alındı');return}
+  endGhost();
+}
+function cancelGhost(){endGhost()}
+
+/* ---- tuşlar ve dokunmatik düğmeler ---- */
+function nudge(k){
+  const G=ghost;if(!G)return;
+  const sn=Math.sin(camYaw),cs=Math.cos(camYaw),st=.1;
+  if(k==='fw'){G.x+=sn*st;G.z+=cs*st}else if(k==='bw'){G.x-=sn*st;G.z-=cs*st}
+  else if(k==='r'){G.x-=cs*st;G.z+=sn*st}else if(k==='l'){G.x+=cs*st;G.z-=sn*st}
+  else if(k==='up')G.y=clamp(G.y+.1,0,8);else if(k==='dn')G.y=clamp(G.y-.1,0,8);
+  else if(k==='rl')G.r+=Math.PI/12;else if(k==='rr')G.r-=Math.PI/12;
+  applyGhost();
+}
+const press=k=>{if(!ghost)return;BK[k]=1;BH[k]=0;nudge(k)};
+const release=k=>{BK[k]=0};
+const KMAP={ArrowUp:'fw',ArrowDown:'bw',ArrowLeft:'l',ArrowRight:'r',KeyR:'up',KeyF:'dn',PageUp:'up',PageDown:'dn',KeyZ:'rl',KeyX:'rr'};
+addEventListener('keydown',e=>{
+  if(!started||cmdMode())return;
+  if(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
+  if(e.code==='KeyB'&&!e.repeat&&!ghost){toggleBag();e.stopImmediatePropagation();return}
+  if(!ghost)return;
+  const k=KMAP[e.code];
+  if(k){if(!e.repeat&&!BK[k])press(k);e.preventDefault();e.stopImmediatePropagation()}
+  else if(e.code==='Enter'){if(!e.repeat)confirmGhost();e.preventDefault();e.stopImmediatePropagation()}
+  else if(e.code==='Escape'){cancelGhost();e.stopImmediatePropagation()}
+  else if(e.code==='Delete'||e.code==='Backspace'){bagGhost();e.preventDefault();e.stopImmediatePropagation()}
+},true);
+addEventListener('keyup',e=>{const k=KMAP[e.code];if(k)release(k)},true);
+function holdBtn(id,k){
+  const b=g(id);
+  b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();try{b.setPointerCapture(e.pointerId)}catch(_){}b.classList.add('down');press(k)});
+  const up=()=>{b.classList.remove('down');release(k)};
+  ['pointerup','pointercancel','lostpointercapture'].forEach(n=>b.addEventListener(n,up));
+}
+[['bldFW','fw'],['bldBW','bw'],['bldLF','l'],['bldRT','r'],['bldUP','up'],['bldDN','dn'],['bldRL','rl'],['bldRR','rr']].forEach(([id,k])=>holdBtn(id,k));
+const tap=(id,fn)=>g(id).addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();fn()});
+tap('bldOK',confirmGhost);tap('bldNO',cancelGhost);tap('bldBG',bagGhost);
+
+function buildStep(dt){
+  tickPieces(dt);
+  const G=ghost;if(!G)return;
+  for(const k in BH)if(BK[k])BH[k]+=dt;
+  const on=k=>BK[k]&&BH[k]>.22?1:0;
+  const sn=Math.sin(camYaw),cs=Math.cos(camYaw),mf=on('fw')-on('bw'),mr=on('r')-on('l'),sp=3*dt;
+  G.x+=(sn*mf-cs*mr)*sp;G.z+=(cs*mf+sn*mr)*sp;
+  G.y=clamp(G.y+(on('up')-on('dn'))*1.8*dt,0,8);
+  G.r+=(on('rl')-on('rr'))*2.2*dt;
+  const p=me.g.position,dx=G.x-p.x,dz=G.z-p.z,d=Math.hypot(dx,dz);if(d>17){G.x=p.x+dx/d*17;G.z=p.z+dz/d*17}
+  applyGhost();
+}
+
+/* ================= OYUNA BAĞLAMA ================= */
+{const _up=update;update=function(rdt){
+  if(!cmdMode()&&csOpen()){keys.KeyW=keys.KeyA=keys.KeyS=keys.KeyD=0;jx=jy=0}
+  _up(rdt);
+  if(started&&!over||ghost){try{buildStep(rdt)}catch(e){fail(e)}}
+}}
+function clearBuild(){
+  if(ghost)endGhost();
+  while(BP.length)removePiece(BP[0],false);
+  inv.fence=inv.wall=0;seq=0;inCS=false;pbx=pbz=null;
+  g('cshop').classList.remove('on');g('bldPick').style.display='none';refreshBadge();showHint();
+}
+{const _rs=reset;reset=function(){_rs();try{clearBuild()}catch(e){fail(e)}}}
+
+buildMarket();
+refreshBadge();
+try{const li=document.createElement('li');li.innerHTML='<b>İnşaat Marketi</b> (sol arkada, turuncu daire): çit (20 $, 100 can) ve odun duvar (40 $, 200 can) al. <b>🧱</b> butonu veya <b>B</b> ile yerleştir; döndür, ileri-geri-sağa-sola taşı, yukarı-aşağı kaldır. Zombiler parçalara saldırır; çok oyunculuda iki oyuncu da görür.';document.querySelector('#tut ul').appendChild(li)}catch(e){}
+})();
+</script>
+
 </body></html>
